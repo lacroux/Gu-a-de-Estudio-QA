@@ -86,7 +86,7 @@
             </div>
             <div>
               <h1 class="text-lg font-extrabold tracking-tight leading-tight">QA Prep Studio</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Ágil · Jira/Xray · API/Newman · SQL · SAP FI · TypeScript</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ágil · Jira/Xray · API/Newman · SQL · SAP FI · TypeScript · Playwright</p>
             </div>
           </div>
           <!-- Mobile Theme Toggle -->
@@ -173,6 +173,7 @@
           <button data-filter="sql" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">SQL</button>
           <button data-filter="sap" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">SAP FI</button>
           <button data-filter="ts" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">TypeScript</button>
+          <button data-filter="pw" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">Playwright</button>
         </div>
       </div>
 
@@ -201,6 +202,7 @@
             <option value="SQL">SQL</option>
             <option value="SAP FI">SAP FI</option>
             <option value="TypeScript">TypeScript</option>
+            <option value="Playwright">Playwright</option>
           </select>
         </div>
       </div>
@@ -273,7 +275,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-xl font-bold">Quiz Gamificado de Entrevista</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Banco de 24 preguntas con retroalimentación inmediata (+20 XP por acierto). 100% sin API.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Banco de 28 preguntas con retroalimentación inmediata (+20 XP por acierto) + Quiz dinámico con IA.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="quizAiBtn" onclick="generateNewQuizWithAI()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white shadow-sm transition">
@@ -283,10 +285,10 @@
               <i class="fa-solid fa-shuffle mr-1"></i> Ronda rápida (8)
             </button>
             <button onclick="startFullQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-              Todas (24)
+              Todas (28)
             </button>
             <span id="quizScorePill" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
-              Puntaje: 0 / 24
+              Puntaje: 0 / 28
             </span>
           </div>
         </div>
@@ -414,13 +416,14 @@
             </div>
             <div class="flex items-center gap-2">
               <select id="rpTopicSelect" onchange="resetRoleplayChat()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                <option value="Mix Completo (Ágil, Jira/Xray, API/Newman, SQL, SAP FI y TypeScript)">Mix Completo</option>
+                <option value="Mix Completo (Ágil, Jira/Xray, API/Newman, SQL, SAP FI, TypeScript y Playwright)">Mix Completo</option>
                 <option value="Flujo Ágil, DoR, DoD y Pesaje de HDU">Ágil / DoR-DoD</option>
                 <option value="Jira + Xray y reporte de Bugs">Jira / Xray</option>
                 <option value="Pruebas de API REST y Newman">API / Newman</option>
                 <option value="SQL para QA (JOIN, duplicados, huérfanos)">SQL para QA</option>
                 <option value="SAP FI (partidas abiertas/compensadas, abonos, FB08, FBRA)">SAP FI</option>
                 <option value="TypeScript para QA (interfaces, unknown vs any, async/await, Playwright)">TypeScript para QA</option>
+                <option value="Playwright (locators resilientes, auto-waiting, POM y pruebas de API)">Playwright (E2E y API)</option>
               </select>
               <button onclick="resetRoleplayChat()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition text-xs" title="Reiniciar entrevista">
                 <i class="fa-solid fa-rotate-right"></i>
@@ -827,6 +830,52 @@ interface PedidoResponse {
             </div>
           </div>
         `
+      },
+      {
+        id: 'pw',
+        tag: 'pw',
+        icon: 'fa-masks-theater',
+        color: 'emerald',
+        title: '7. Playwright (Automatización E2E y API)',
+        subtitle: 'Locators recomendados, auto-waiting, aserciones web-first y Page Object Model',
+        html: `
+          <p class="text-sm leading-relaxed mb-4"><strong>Playwright</strong> es un framework moderno de automatización para Chromium, Firefox y WebKit. Destaca por su <strong>auto-waiting</strong> (espera automáticamente a que el elemento sea visible y accionable), velocidad y soporte nativo para <strong>TypeScript</strong> y pruebas de <strong>API</strong>.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-4">
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-emerald-600 dark:text-emerald-400">Locators resilientes</strong><p class="mt-1">Prioriza <code>getByRole</code>, <code>getByLabel</code> y <code>getByText</code> (o <code>getByTestId</code>) antes que selectores XPath/CSS frágiles.</p></div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-cyan-600 dark:text-cyan-400">Auto-waiting</strong><p class="mt-1">Evita usar <code>waitForTimeout()</code>; Playwright reintenta automáticamente en acciones y aserciones <em>web-first</em>.</p></div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-indigo-600 dark:text-indigo-400">Page Object Model</strong><p class="mt-1">Separa los selectores y acciones de cada página en clases reutilizables para mantener tests limpios.</p></div>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
+              <div class="flex items-center justify-between px-4 py-2 bg-slate-800 text-xs">
+                <span class="font-mono text-emerald-400">Test E2E con Locators y Web-First Assertion</span>
+                <button onclick="copyCode('codePwE2e')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 transition text-xs"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
+              <pre id="codePwE2e" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed">import { test, expect } from '@playwright/test';
+
+test('Login exitoso redirige al dashboard', async ({ page }) => {
+  await page.goto('https://mi-app.cl/login');
+  await page.getByLabel('Correo').fill('qa@empresa.cl');
+  await page.getByLabel('Contraseña').fill('Clave123!');
+  await page.getByRole('button', { name: 'Ingresar' }).click();
+
+  await expect(page.getByText('Bienvenido')).toBeVisible();
+});</pre>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
+              <div class="flex items-center justify-between px-4 py-2 bg-slate-800 text-xs">
+                <span class="font-mono text-cyan-400">Test de API nativo en Playwright (request)</span>
+                <button onclick="copyCode('codePwApi')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 transition text-xs"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
+              <pre id="codePwApi" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed">test('GET pedido responde 200 OK', async ({ request }) => {
+  const res = await request.get('/v1/pedidos/4501');
+  expect(res.status()).toBe(200);
+  const body = await res.json();
+  expect(body.estado).toBe('PAGADO');
+});</pre>
+            </div>
+          </div>
+        `
       }
     ];
 
@@ -976,7 +1025,11 @@ Reglas:
       { id: 21, cat: 'TypeScript', q: '¿Qué diferencia hay entre any y unknown en TypeScript?', a: 'any desactiva el chequeo de tipos (peligroso); unknown es seguro porque obliga a validar el tipo (ej. con typeof) antes de usar la variable.' },
       { id: 22, cat: 'TypeScript', q: '¿Qué retorna una función async en TypeScript / Playwright?', a: 'Una Promise<T>, que se resuelve usando await antes de ejecutar aserciones.' },
       { id: 23, cat: 'TypeScript', q: '¿Cómo se define un campo opcional en una interface de TypeScript?', a: 'Con un signo de interrogación (?) después del nombre de la propiedad. Ejemplo: monto?: number;' },
-      { id: 24, cat: 'TypeScript', q: '¿Para qué sirve un Union Type en QA?', a: 'Para restringir una variable a valores exactos permitidos, como type Estado = "PENDIENTE" | "PAGADO" | "ANULADO";.' }
+      { id: 24, cat: 'TypeScript', q: '¿Para qué sirve un Union Type en QA?', a: 'Para restringir una variable a valores exactos permitidos, como type Estado = "PENDIENTE" | "PAGADO" | "ANULADO";.' },
+      { id: 25, cat: 'Playwright', q: '¿Qué locators recomienda Playwright por ser más resilientes?', a: 'Locators orientados al usuario: getByRole(), getByLabel(), getByPlaceholder(), getByText() y getByTestId(), evitando XPath/CSS frágiles.' },
+      { id: 26, cat: 'Playwright', q: '¿Por qué se debe evitar page.waitForTimeout() en Playwright?', a: 'Porque introduce esperas fijas lentas e inestables (flaky tests). Playwright ya incluye auto-waiting y aserciones web-first como expect(locator).toBeVisible().' },
+      { id: 27, cat: 'Playwright', q: '¿Qué es el patrón Page Object Model (POM) en automatización?', a: 'Encapsular los locators y acciones de cada pantalla en una clase independiente para reutilizar código y facilitar el mantenimiento si cambia la UI.' },
+      { id: 28, cat: 'Playwright', q: '¿Cómo se pueden hacer pruebas de API directamente dentro de Playwright?', a: 'Usando el fixture { request } en el test (por ejemplo: await request.get("/v1/pedidos/4501")), sin necesitar Postman ni Axios.' }
     ];
 
     let fcFiltered = [...flashcardsData];
@@ -1047,7 +1100,7 @@ Reglas:
 
       const existingQuestions = flashcardsData.map(c => c.q).slice(-14).join(' | ');
       const prompt = `Genera UNA nueva flashcard en español para una entrevista técnica de QA (nivel básico a intermedio) sobre la categoría "${targetCat}".
-Temas posibles: Ágil (DoR/DoD, estimación HDU), Jira/Xray (PASSED/FAILED/BLOCKED, bugs), API/Newman (REST, status codes, CLI, CI/CD), SQL (JOIN, GROUP BY + HAVING, huérfanos), SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03), TypeScript (interfaces, unknown vs any, async/await, Union Types).
+Temas posibles: Ágil (DoR/DoD, estimación HDU), Jira/Xray (PASSED/FAILED/BLOCKED, bugs), API/Newman (REST, status codes, CLI, CI/CD), SQL (JOIN, GROUP BY + HAVING, huérfanos), SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03), TypeScript (interfaces, unknown vs any, async/await, Union Types), Playwright (getByRole/getByLabel, auto-waiting, POM, request API).
 NO repitas estas preguntas: ${existingQuestions}.
 Devuelve un objeto JSON con las claves: "cat", "q" y "a".`;
 
@@ -1269,6 +1322,34 @@ Devuelve un objeto JSON con las claves: "cat", "q" y "a".`;
         options: ['Para borrar registros en SQL', 'Para restringir una variable a valores exactos permitidos y evitar errores de tipeo', 'Para convertir un número en fecha', 'Para ejecutar Newman'],
         answer: 1,
         explanation: 'Los Union Types ayudan a validar estados de negocio exactos en tiempo de compilación.'
+      },
+      {
+        topic: 'Playwright',
+        q: '¿Cuál es el locator más recomendado en Playwright para hacer clic en un botón llamado "Ingresar"?',
+        options: ['page.locator("//div[3]/span/button")', 'page.getByRole("button", { name: "Ingresar" })', 'page.waitForTimeout(3000)', 'page.locator("body > div > div")'],
+        answer: 1,
+        explanation: 'getByRole() prioriza la accesibilidad y es mucho más resistente a cambios visuales que un XPath o selector CSS profundo.'
+      },
+      {
+        topic: 'Playwright',
+        q: '¿Por qué es mala práctica usar page.waitForTimeout(5000) en pruebas automatizadas?',
+        options: ['Porque no existe en Playwright', 'Porque genera pruebas lentas e inestables (flaky); es mejor usar auto-waiting y expect(locator).toBeVisible()', 'Porque borra la base de datos', 'Porque solo funciona en Safari'],
+        answer: 1,
+        explanation: 'Las esperas fijas desperdician tiempo si la página carga rápido y fallan si tarda un poco más; las aserciones web-first reintentan automáticamente.'
+      },
+      {
+        topic: 'Playwright',
+        q: '¿Qué fixture nativo de Playwright permite enviar peticiones HTTP (GET, POST, etc.) para probar APIs?',
+        options: ['{ browser }', '{ request }', '{ sql }', '{ newman }'],
+        answer: 1,
+        explanation: 'El fixture { request } permite realizar pruebas de API rápidas dentro del mismo proyecto de Playwright.'
+      },
+      {
+        topic: 'Playwright',
+        q: '¿Qué problema resuelve el patrón Page Object Model (POM)?',
+        options: ['Reemplaza GitHub Actions', 'Centraliza selectores y acciones de cada página para evitar código duplicado y facilitar el mantenimiento', 'Elimina la necesidad de usar TypeScript', 'Aumenta el tamaño de los archivos'],
+        answer: 1,
+        explanation: 'Si cambia un selector en la pantalla de Login, solo lo actualizas en LoginPage.ts en lugar de editar decenas de tests.'
       }
     ];
 
@@ -1410,15 +1491,16 @@ Devuelve un objeto JSON con las claves: "cat", "q" y "a".`;
 
       const recentSeen = [...quizQuestions.map(q => q.q), ...seenQuizQuestions].slice(-20).join(' | ');
       const dynamicPrompt = `Ronda #${quizRound} (semilla ${Date.now()}).
-Genera exactamente 6 preguntas COMPLETAMENTE NUEVAS de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
+Genera exactamente 7 preguntas COMPLETAMENTE NUEVAS de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
 NO repitas ni parafrasees ninguna de estas preguntas: ${recentSeen}.
-Cubre estos 6 temas (1 por cada uno):
+Cubre estos 7 temas (1 por cada uno):
 1. Ágil / DoR vs DoD / Pesaje HDU
 2. Jira + Xray / Reporte de Bugs
 3. API REST y Newman CLI
 4. SQL para QA (JOIN, GROUP BY + HAVING, duplicados o huérfanos)
 5. SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03)
 6. TypeScript para QA (interfaces, unknown vs any, async/await, Union Types)
+7. Playwright (locators resilientes, auto-waiting, POM y fixture request para API)
 
 Devuelve un arreglo JSON donde cada objeto tenga:
 - "topic": tema corto
