@@ -86,7 +86,7 @@
             </div>
             <div>
               <h1 class="text-lg font-extrabold tracking-tight leading-tight">QA Prep Studio</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Ágil · Jira/Xray · API/Newman · SQL · SAP FI</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ágil · Jira/Xray · API/Newman · SQL · SAP FI · TypeScript</p>
             </div>
           </div>
           <!-- Mobile Theme Toggle -->
@@ -172,6 +172,7 @@
           <button data-filter="api" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">API / Newman</button>
           <button data-filter="sql" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">SQL</button>
           <button data-filter="sap" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">SAP FI</button>
+          <button data-filter="ts" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">TypeScript</button>
         </div>
       </div>
 
@@ -199,6 +200,7 @@
             <option value="API / Newman">API / Newman</option>
             <option value="SQL">SQL</option>
             <option value="SAP FI">SAP FI</option>
+            <option value="TypeScript">TypeScript</option>
           </select>
         </div>
       </div>
@@ -400,12 +402,13 @@
             </div>
             <div class="flex items-center gap-2">
               <select id="rpTopicSelect" onchange="resetRoleplayChat()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                <option value="Mix Completo (Ágil, Jira/Xray, API/Newman, SQL y SAP FI)">Mix Completo</option>
+                <option value="Mix Completo (Ágil, Jira/Xray, API/Newman, SQL, SAP FI y TypeScript)">Mix Completo</option>
                 <option value="Flujo Ágil, DoR, DoD y Pesaje de HDU">Ágil / DoR-DoD</option>
                 <option value="Jira + Xray y reporte de Bugs">Jira / Xray</option>
                 <option value="Pruebas de API REST y Newman">API / Newman</option>
                 <option value="SQL para QA (JOIN, duplicados, huérfanos)">SQL para QA</option>
                 <option value="SAP FI (partidas abiertas/compensadas, abonos, FB08, FBRA)">SAP FI</option>
+                <option value="TypeScript para QA (interfaces, async/await, any vs unknown, Union Types, Playwright)">TypeScript para QA</option>
               </select>
               <button onclick="resetRoleplayChat()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition text-xs" title="Reiniciar entrevista">
                 <i class="fa-solid fa-rotate-right"></i>
@@ -773,6 +776,47 @@ WHERE c.id_cliente IS NULL;</pre>
             <strong>Edge Cases clave para QA en SAP FI:</strong> <em>Idempotencia</em> (reenviar el mismo abono no debe duplicar), <em>abono parcial</em> (saldo residual), <em>abono en exceso</em> (saldo a favor) y <em>cierre contable</em> (rechazar movimientos en periodos cerrados).
           </div>
         `
+      },
+      {
+        id: 'ts',
+        tag: 'ts',
+        icon: 'fa-code',
+        color: 'cyan',
+        title: '6. TypeScript para QA (Automatización & API)',
+        subtitle: 'Interfaces, async/await, any vs unknown, Union Types y uso con Playwright',
+        html: `
+          <p class="text-sm leading-relaxed mb-4">Hoy en día la mayoría de los frameworks modernos de automatización QA (como <strong>Playwright</strong> y <strong>Cypress</strong>) usan <strong>TypeScript</strong> porque el tipado estático detecta errores de contrato y tipos <em>antes</em> de ejecutar las pruebas.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-4">
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-rose-600 dark:text-rose-400">any</strong><p class="mt-1">Apaga el chequeo de tipos (permite todo). Úsalo lo menos posible en QA porque oculta errores reales.</p></div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-amber-600 dark:text-amber-400">unknown</strong><p class="mt-1">Tipo seguro: obliga a validar el tipo (ej. con <code>typeof</code>) antes de usar propiedades o métodos.</p></div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-indigo-600 dark:text-indigo-400">void</strong><p class="mt-1">Indica que una función o helper de prueba no retorna ningún valor.</p></div>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
+              <div class="flex items-center justify-between px-4 py-2 bg-slate-800 text-xs">
+                <span class="font-mono text-cyan-400">Interface + Union Type (Contrato de API)</span>
+                <button onclick="copyCode('codeTsInterface')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 transition text-xs"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
+              <pre id="codeTsInterface" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed">type EstadoPedido = 'PENDIENTE' | 'PAGADO' | 'ANULADO';
+
+interface PedidoResponse {
+  id: number;
+  estado: EstadoPedido;
+  monto?: number; // campo opcional
+}</pre>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
+              <div class="flex items-center justify-between px-4 py-2 bg-slate-800 text-xs">
+                <span class="font-mono text-emerald-400">async / await + Promise&lt;T&gt; en QA / Playwright</span>
+                <button onclick="copyCode('codeTsAsync')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 transition text-xs"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
+              <pre id="codeTsAsync" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed">async function obtenerPedido(id: number): Promise&lt;PedidoResponse&gt; {
+  const response = await fetch(\`/v1/pedidos/\${id}\`);
+  return await response.json();
+}</pre>
+            </div>
+          </div>
+        `
       }
     ];
 
@@ -918,7 +962,9 @@ Reglas:
       { id: 5, cat: 'API / Newman', q: '¿Para qué sirve Newman en QA?', a: 'Es la herramienta de línea de comandos (CLI) para ejecutar colecciones de Postman sin interfaz gráfica, generar reportes e integrarlas en pipelines CI/CD.' },
       { id: 6, cat: 'SQL', q: '¿Qué cláusula SQL usas para filtrar duplicados después de GROUP BY y COUNT(*)?', a: 'HAVING COUNT(*) > 1. WHERE filtra filas antes de agrupar; HAVING filtra grupos ya contados.' },
       { id: 7, cat: 'SAP FI', q: '¿Qué diferencia hay entre una Partida Abierta y una Compensada?', a: 'La abierta tiene saldo pendiente de pago o cruce. La compensada ya se cruzó contra su contrapartida (ej. factura + abono), generando un documento de compensación y saldo 0.' },
-      { id: 8, cat: 'SAP FI', q: '¿Para qué se usan FB08 y FBRA en SAP FI?', a: 'FB08 anula un documento contable individual no compensado. FBRA anula una compensación y vuelve a dejar las partidas abiertas.' }
+      { id: 8, cat: 'SAP FI', q: '¿Para qué se usan FB08 y FBRA en SAP FI?', a: 'FB08 anula un documento contable individual no compensado. FBRA anula una compensación y vuelve a dejar las partidas abiertas.' },
+      { id: 9, cat: 'TypeScript', q: '¿Qué diferencia hay entre any y unknown en TypeScript?', a: 'any desactiva el chequeo de tipos y puede ocultar bugs. unknown es más seguro porque te obliga a verificar el tipo antes de operar sobre el valor.' },
+      { id: 10, cat: 'TypeScript', q: '¿Para qué sirve un Union Type en pruebas de API o Playwright?', a: 'Permite restringir un campo a valores exactos permitidos (ej. "PENDIENTE" | "PAGADO" | "ANULADO"), evitando errores de tipeo en aserciones.' }
     ];
     let fcFiltered = [...flashcardsData];
     let fcIndex = 0;
@@ -986,7 +1032,7 @@ Reglas:
 
       const existingQuestions = flashcardsData.map(c => c.q).slice(-12).join(' | ');
       const prompt = `Genera UNA nueva flashcard en español para una entrevista técnica de QA (nivel básico a intermedio) sobre la categoría "${targetCat}".
-Temas posibles según la categoría: Ágil (DoR/DoD, estimación HDU Fibonacci), Jira/Xray (PASSED/FAILED/BLOCKED, bugs objetivos), API/Newman (REST, status codes, CLI, CI/CD), SQL (JOIN, GROUP BY + HAVING, huérfanos, integridad), SAP FI (partidas abiertas/compensadas, conciliación bancaria, abonos, FB08, FBRA, FBL5N, FB03, idempotencia).
+Temas posibles según la categoría: Ágil (DoR/DoD, estimación HDU Fibonacci), Jira/Xray (PASSED/FAILED/BLOCKED, bugs objetivos), API/Newman (REST, status codes, CLI, CI/CD), SQL (JOIN, GROUP BY + HAVING, huérfanos, integridad), SAP FI (partidas abiertas/compensadas, conciliación bancaria, abonos, FB08, FBRA, FBL5N, FB03, idempotencia), TypeScript (interfaces, async/await, Promise<T>, any vs unknown vs void, Union Types, Playwright).
 NO repitas estas preguntas: ${existingQuestions}.
 Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y directa) y "a" (respuesta ideal clara en 2-3 líneas).`;
 
@@ -1198,6 +1244,30 @@ Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y dir
         ],
         answer: 1,
         explanation: 'La idempotencia evita duplicados ante reintentos de red o reenvíos accidentales en flujos financieros.'
+      },
+      {
+        topic: 'TypeScript para QA',
+        q: '¿Cuál es la ventaja principal de usar unknown en lugar de any al recibir datos dinámicos de una API en TypeScript?',
+        options: [
+          'unknown desactiva todas las validaciones de compilación',
+          'unknown obliga a validar el tipo del dato antes de usarlo, evitando errores en tiempo de ejecución',
+          'any solo sirve para números',
+          'unknown convierte automáticamente JSON a SQL'
+        ],
+        answer: 1,
+        explanation: 'A diferencia de any, unknown mantiene la seguridad de tipos exigiendo comprobar el tipo (por ejemplo con typeof o type guards) antes de acceder a sus propiedades.'
+      },
+      {
+        topic: 'TypeScript para QA',
+        q: 'En automatización de pruebas con Playwright y TypeScript, ¿qué retorna una función declarada como async?',
+        options: [
+          'Un valor booleano inmediato',
+          'Una Promise (promesa) que se resuelve con await',
+          'Un archivo HTML',
+          'Un código HTTP 200'
+        ],
+        answer: 1,
+        explanation: 'Toda función async retorna una Promise<T>; usar await permite esperar a que la petición o acción en la UI termine antes de validar la aserción.'
       }
     ];
 
@@ -1292,8 +1362,10 @@ Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y dir
         document.getElementById('resAccuracy').textContent = `${acc}%`;
         document.getElementById('quizResultSubtitle').textContent =
           acc >= 80
-            ? '¡Excelente nivel! Estás listo para defender una entrevista técnica de QA.'
-            : 'Buen avance. Repasa las Flashcards y la Guía para subir tu precisión.';
+            ? '¡Excelente nivel! Estás listo para brillar en la entrevista.'
+            : acc >= 50
+            ? 'Buen avance. Repasa los temas con error para asegurar el 100%.'
+            : 'Buen primer intento. Usa la Guía y Flashcards para reforzar.';
       }
     }
 
@@ -1310,27 +1382,11 @@ Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y dir
         btn.disabled = true;
         btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Generando...';
       }
-      showToast('Generando nuevas preguntas con IA...', 'info');
-
-      const prompt = `Genera exactamente 5 preguntas nuevas de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
-Cubre estos temas (1 por cada uno):
-1. Ágil / DoR vs DoD / Pesaje HDU
-2. Jira + Xray / Reporte de Bugs
-3. API REST y Newman CLI
-4. SQL para QA (JOIN, GROUP BY + HAVING, duplicados o huérfanos)
-5. SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03)
-
-Devuelve un arreglo JSON donde cada objeto tenga:
-- "topic": tema corto
-- "q": enunciado de la pregunta
-- "options": arreglo con exactamente 4 opciones distintas
-- "answer": índice numérico (0, 1, 2 o 3) de la opción correcta
-- "explanation": explicación breve y clara de por qué es la correcta.`;
 
       try {
         const recentSeen = [...quizQuestions.map(q => q.q), ...seenQuizQuestions].slice(-20).join(' | ');
         const dynamicPrompt = `Ronda #${quizRound} (semilla ${Date.now()}).
-Genera exactamente 5 preguntas COMPLETAMENTE NUEVAS y diferentes de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
+Genera exactamente 6 preguntas COMPLETAMENTE NUEVAS y diferentes de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
 NO repitas ni parafrasees ninguna de estas preguntas anteriores: ${recentSeen}.
 Cubre estos temas (1 por cada uno):
 1. Ágil / DoR vs DoD / Pesaje HDU
@@ -1338,6 +1394,7 @@ Cubre estos temas (1 por cada uno):
 3. API REST y Newman CLI
 4. SQL para QA (JOIN, GROUP BY + HAVING, duplicados o huérfanos)
 5. SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03)
+6. TypeScript para QA (interfaces, async/await, Promise<T>, any vs unknown, Union Types, Playwright)
 
 Devuelve un arreglo JSON donde cada objeto tenga:
 - "topic": tema corto
