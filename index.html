@@ -124,8 +124,8 @@
           <button onclick="openResetModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition text-xs" title="Reiniciar progreso">
             <i class="fa-solid fa-rotate-left"></i>
           </button>
-          <!-- API Key Settings -->
-          <button onclick="openApiKeyModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-500/10 transition text-xs" title="Configurar API Key de Gemini">
+          <!-- API Key Config -->
+          <button onclick="openApiModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition text-xs" title="Configurar API Key de Gemini">
             <i class="fa-solid fa-key"></i>
           </button>
           <!-- Desktop Theme Toggle -->
@@ -255,7 +255,10 @@
             Siguiente <i class="fa-solid fa-chevron-right ml-1"></i>
           </button>
         </div>
-        <div class="mt-3 text-center">
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <button onclick="shuffleFlashcards()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+            <i class="fa-solid fa-shuffle mr-1.5"></i> Barajar tarjetas
+          </button>
           <span id="fcAiStatus" class="hidden text-xs font-semibold text-indigo-500 dark:text-indigo-400">
             <i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Generando nueva flashcard con IA...
           </span>
@@ -270,14 +273,20 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-xl font-bold">Quiz Gamificado de Entrevista</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Preguntas prácticas con retroalimentación inmediata (+20 XP por acierto).</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Banco de 24 preguntas con retroalimentación inmediata (+20 XP por acierto). 100% sin API.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="quizAiBtn" onclick="generateNewQuizWithAI()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-700 disabled:opacity-60 text-white shadow-sm transition">
+            <button id="quizAiBtn" onclick="generateNewQuizWithAI()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white shadow-sm transition">
               <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Nuevo Quiz IA
             </button>
+            <button onclick="startRandomQuiz(8)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm transition">
+              <i class="fa-solid fa-shuffle mr-1"></i> Ronda rápida (8)
+            </button>
+            <button onclick="startFullQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              Todas (24)
+            </button>
             <span id="quizScorePill" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
-              Puntaje: 0 / 14
+              Puntaje: 0 / 24
             </span>
           </div>
         </div>
@@ -330,8 +339,11 @@
             <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-semibold transition">
               <i class="fa-solid fa-rotate-right mr-2"></i> Reintentar este Quiz
             </button>
+            <button onclick="startRandomQuiz(8)" class="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-semibold shadow-md shadow-cyan-500/20 transition">
+              <i class="fa-solid fa-shuffle mr-2"></i> Nueva Ronda Aleatoria (8)
+            </button>
             <button onclick="generateNewQuizWithAI()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition">
-              <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Generar Nuevo Quiz con IA
+              <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Generar Quiz con IA
             </button>
           </div>
         </div>
@@ -391,7 +403,7 @@
           </div>
         </div>
 
-        <!-- (b) Roleplay Simulator with Camila -->
+        <!-- (b) Roleplay Simulator with Camila (AI Live) -->
         <div class="rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col gap-4 min-h-[540px]">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -408,7 +420,7 @@
                 <option value="Pruebas de API REST y Newman">API / Newman</option>
                 <option value="SQL para QA (JOIN, duplicados, huérfanos)">SQL para QA</option>
                 <option value="SAP FI (partidas abiertas/compensadas, abonos, FB08, FBRA)">SAP FI</option>
-                <option value="TypeScript para QA (interfaces, async/await, any vs unknown, Union Types, Playwright)">TypeScript para QA</option>
+                <option value="TypeScript para QA (interfaces, unknown vs any, async/await, Playwright)">TypeScript para QA</option>
               </select>
               <button onclick="resetRoleplayChat()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition text-xs" title="Reiniciar entrevista">
                 <i class="fa-solid fa-rotate-right"></i>
@@ -446,6 +458,31 @@
 
   </main>
 
+  <!-- API Key Config Modal -->
+  <div id="apiModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3 text-indigo-500">
+        <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Configurar API Key de Gemini</h3>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Para activar el <strong>Roleplay dinámico con Camila</strong>, <strong>Flashcards nuevas</strong> y <strong>Quiz IA</strong> sin exponer tu clave en GitHub, pégala aquí. Se guardará <strong>solo en tu navegador</strong> (<code class="font-mono">localStorage</code>).
+      </p>
+      <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <div class="flex items-center justify-between pt-1">
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Obtener clave gratis
+        </a>
+        <div class="flex gap-2">
+          <button onclick="closeApiModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancelar</button>
+          <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Custom Reset Confirmation Modal (No confirm() used) -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
@@ -459,33 +496,6 @@
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancelar</button>
         <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">Sí, reiniciar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom API Key Modal -->
-  <div id="apiKeyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center gap-3 text-cyan-500">
-        <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-500/20 flex items-center justify-center">
-          <i class="fa-solid fa-key"></i>
-        </div>
-        <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">API Key de Gemini</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Se guarda solo en tu navegador (seguro para GitHub Pages).</p>
-        </div>
-      </div>
-      <div class="space-y-2">
-        <label for="apiKeyInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Pega tu clave de Google AI Studio (<span class="font-mono">AIza...</span>)</label>
-        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-        <p class="text-[11px] text-slate-500 dark:text-slate-400">Puedes obtener una gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-cyan-600 dark:text-cyan-400 underline font-semibold">aistudio.google.com/apikey</a>.</p>
-      </div>
-      <div class="flex justify-between gap-2 pt-2">
-        <button onclick="clearApiKey()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition">Borrar clave</button>
-        <div class="flex gap-2">
-          <button onclick="closeApiKeyModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancelar</button>
-          <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-600 hover:bg-cyan-700 text-white transition">Guardar</button>
-        </div>
       </div>
     </div>
   </div>
@@ -871,52 +881,35 @@ interface PedidoResponse {
     }
 
     /* -------------------- GEMINI API HELPER -------------------- */
-    const API_KEY_STORAGE = 'qa_prep_studio_gemini_key';
-    const GEMINI_API_KEY = ""; // Déjala vacía al subir a GitHub; usa el ícono de llave en la app
-    let rpChatHistory = [];
-    let rpUiMessages = [];
-    let rpIsLoading = false;
+    const API_KEY_STORAGE = 'qa_prep_gemini_api_key';
+    const GEMINI_API_KEY = ""; // Déjala vacía en GitHub; usa el botón de llave en la app
 
-    function getActiveApiKey() {
+    function getGeminiApiKey() {
       try {
         const stored = localStorage.getItem(API_KEY_STORAGE);
         if (stored && stored.trim()) return stored.trim();
-      } catch (e) { /* ignore */ }
+      } catch (e) {}
       return GEMINI_API_KEY.trim();
     }
 
-    function openApiKeyModal() {
-      const input = document.getElementById('apiKeyInput');
-      if (input) input.value = getActiveApiKey();
-      document.getElementById('apiKeyModal')?.classList.remove('hidden');
+    function openApiModal() {
+      document.getElementById('apiKeyInput').value = getGeminiApiKey();
+      document.getElementById('apiModal').classList.remove('hidden');
     }
 
-    function closeApiKeyModal() {
-      document.getElementById('apiKeyModal')?.classList.add('hidden');
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.add('hidden');
     }
 
     function saveApiKey() {
-      const val = document.getElementById('apiKeyInput')?.value.trim() || '';
-      if (!val) {
-        showToast('Ingresa una API Key válida', 'warning');
-        return;
-      }
+      const val = document.getElementById('apiKeyInput').value.trim();
       try {
-        localStorage.setItem(API_KEY_STORAGE, val);
-      } catch (e) { /* ignore */ }
-      closeApiKeyModal();
-      showToast('API Key guardada en tu navegador', 'success');
-      resetRoleplayChat();
-    }
-
-    function clearApiKey() {
-      try {
-        localStorage.removeItem(API_KEY_STORAGE);
-      } catch (e) { /* ignore */ }
-      const input = document.getElementById('apiKeyInput');
-      if (input) input.value = '';
-      closeApiKeyModal();
-      showToast('API Key eliminada de este navegador', 'info');
+        if (val) localStorage.setItem(API_KEY_STORAGE, val);
+        else localStorage.removeItem(API_KEY_STORAGE);
+      } catch (e) {}
+      closeApiModal();
+      showToast(val ? 'API Key guardada en este navegador' : 'API Key eliminada', 'success');
+      if (val) resetRoleplayChat();
     }
 
     function buildCamilaSystemPrompt(topic) {
@@ -929,11 +922,9 @@ Reglas:
     }
 
     async function callGeminiWithBackoff(payload, maxRetries = 3) {
-      const activeKey = getActiveApiKey();
-      if (!activeKey) {
-        throw new Error('NO_API_KEY');
-      }
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${activeKey}`;
+      const key = getGeminiApiKey();
+      if (!key) throw new Error('NO_API_KEY');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)}`;
       for (let attempt = 0; attempt < maxRetries; attempt++) {
         try {
           const res = await fetch(url, {
@@ -941,7 +932,14 @@ Reglas:
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          if (!res.ok) {
+            let errDetail = `HTTP ${res.status}`;
+            try {
+              const errJson = await res.json();
+              if (errJson?.error?.message) errDetail = `HTTP ${res.status}: ${errJson.error.message}`;
+            } catch (_) {}
+            throw new Error(errDetail);
+          }
           const data = await res.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (!text) throw new Error('Respuesta vacía');
@@ -953,19 +951,34 @@ Reglas:
       }
     }
 
-    /* -------------------- FLASHCARDS -------------------- */
+    /* -------------------- FLASHCARDS (24 TARJETAS + IA) -------------------- */
     const flashcardsData = [
       { id: 1, cat: 'Ágil', q: '¿Qué es el DoR (Definition of Ready) desde la mirada de QA?', a: 'El checklist de entrada antes de aceptar una HDU en el Sprint: criterios de aceptación claros, endpoints/contratos definidos, datos de prueba viables y HDU estimada.' },
       { id: 2, cat: 'Ágil', q: '¿Qué diferencia al DoD (Definition of Done) del DoR?', a: 'El DoR aplica antes de empezar el Sprint (¿está lista para construirse?). El DoD aplica al final (¿cumple la calidad para salir a producción?: Xray PASSED, sin bugs críticos, BD/API validadas).' },
-      { id: 3, cat: 'Jira / Xray', q: '¿Cuál es la diferencia entre FAILED y BLOCKED en Xray?', a: 'FAILED significa que el sistema bajo prueba falló (ej. error 500 o no guardó en BD). BLOCKED se usa cuando una dependencia externa caída impide siquiera llegar a probar el caso.' },
-      { id: 4, cat: 'API / Newman', q: '¿Qué diferencia hay entre HTTP 401 y 403?', a: '401 Unauthorized significa que falta autenticación o el token es inválido/vencido. 403 Forbidden significa que sí estás autenticado pero no tienes permisos sobre ese recurso.' },
-      { id: 5, cat: 'API / Newman', q: '¿Para qué sirve Newman en QA?', a: 'Es la herramienta de línea de comandos (CLI) para ejecutar colecciones de Postman sin interfaz gráfica, generar reportes e integrarlas en pipelines CI/CD.' },
-      { id: 6, cat: 'SQL', q: '¿Qué cláusula SQL usas para filtrar duplicados después de GROUP BY y COUNT(*)?', a: 'HAVING COUNT(*) > 1. WHERE filtra filas antes de agrupar; HAVING filtra grupos ya contados.' },
-      { id: 7, cat: 'SAP FI', q: '¿Qué diferencia hay entre una Partida Abierta y una Compensada?', a: 'La abierta tiene saldo pendiente de pago o cruce. La compensada ya se cruzó contra su contrapartida (ej. factura + abono), generando un documento de compensación y saldo 0.' },
-      { id: 8, cat: 'SAP FI', q: '¿Para qué se usan FB08 y FBRA en SAP FI?', a: 'FB08 anula un documento contable individual no compensado. FBRA anula una compensación y vuelve a dejar las partidas abiertas.' },
-      { id: 9, cat: 'TypeScript', q: '¿Qué diferencia hay entre any y unknown en TypeScript?', a: 'any desactiva el chequeo de tipos y puede ocultar bugs. unknown es más seguro porque te obliga a verificar el tipo antes de operar sobre el valor.' },
-      { id: 10, cat: 'TypeScript', q: '¿Para qué sirve un Union Type en pruebas de API o Playwright?', a: 'Permite restringir un campo a valores exactos permitidos (ej. "PENDIENTE" | "PAGADO" | "ANULADO"), evitando errores de tipeo en aserciones.' }
+      { id: 3, cat: 'Ágil', q: '¿Qué se evalúa al pesar una HDU con Story Points (Fibonacci)?', a: 'Esfuerzo, complejidad, incertidumbre y riesgo (reglas de negocio, casos borde, BD, API e integraciones como SAP), no horas exactas.' },
+      { id: 4, cat: 'Ágil', q: '¿Qué es Shift-Left Testing?', a: 'Involucrar a QA desde etapas tempranas (refinamiento y diseño) para prevenir defectos antes de que se escriba el código.' },
+      { id: 5, cat: 'Jira / Xray', q: '¿Cuál es la diferencia entre FAILED y BLOCKED en Xray?', a: 'FAILED significa que el sistema bajo prueba falló (ej. error 500 o no guardó en BD). BLOCKED se usa cuando una dependencia externa caída impide siquiera llegar a probar el caso.' },
+      { id: 6, cat: 'Jira / Xray', q: '¿Qué trazabilidad mantiene Xray dentro de Jira?', a: 'Conecta la HDU → Test Cases → Test Execution → Bugs vinculados, permitiendo saber qué pruebas validan cada requisito.' },
+      { id: 7, cat: 'Jira / Xray', q: '¿Cómo debe redactarse el título de un Bug en Jira?', a: '[Módulo - Endpoint] Qué falla y bajo qué condición. Nunca pongas "bug grave"; usa el campo de Severidad/Prioridad.' },
+      { id: 8, cat: 'Jira / Xray', q: '¿Qué evidencia técnica hace más útil un reporte de Bug?', a: 'Pasos numerados, resultado esperado vs obtenido, payload/response de API, status code, consulta SQL y capturas.' },
+      { id: 9, cat: 'API / Newman', q: '¿Qué diferencia hay entre HTTP 401 y 403?', a: '401 Unauthorized significa que falta autenticación o el token es inválido/vencido. 403 Forbidden significa que sí estás autenticado pero no tienes permisos sobre ese recurso.' },
+      { id: 10, cat: 'API / Newman', q: '¿Para qué sirve Newman en QA?', a: 'Es la herramienta de línea de comandos (CLI) para ejecutar colecciones de Postman sin interfaz gráfica, generar reportes e integrarlas en pipelines CI/CD.' },
+      { id: 11, cat: 'API / Newman', q: '¿Qué representa el código HTTP 409 Conflict?', a: 'Un choque con una regla de negocio o el estado actual del recurso (ej. intentar anular un pedido ya despachado).' },
+      { id: 12, cat: 'API / Newman', q: '¿Qué diferencia a PUT de PATCH en REST?', a: 'PUT reemplaza el recurso completo; PATCH actualiza solo los campos enviados en el payload.' },
+      { id: 13, cat: 'SQL', q: '¿Qué cláusula SQL usas para filtrar duplicados después de GROUP BY y COUNT(*)?', a: 'HAVING COUNT(*) > 1. WHERE filtra filas antes de agrupar; HAVING filtra grupos ya contados.' },
+      { id: 14, cat: 'SQL', q: '¿Cómo detectas registros huérfanos entre pedidos y clientes?', a: 'Con LEFT JOIN clientes c ON p.id_cliente = c.id_cliente WHERE c.id_cliente IS NULL.' },
+      { id: 15, cat: 'SQL', q: '¿Qué devuelve un INNER JOIN?', a: 'Únicamente las filas que tienen coincidencia en la condición ON en ambas tablas.' },
+      { id: 16, cat: 'SQL', q: '¿Por qué QA valida la base de datos aunque la API responda 200 OK?', a: 'Para confirmar la persistencia e integridad real del dato y detectar bugs silenciosos donde la API no guarda los cambios.' },
+      { id: 17, cat: 'SAP FI', q: '¿Qué diferencia hay entre una Partida Abierta y una Compensada?', a: 'La abierta tiene saldo pendiente de pago o cruce. La compensada ya se cruzó contra su contrapartida (ej. factura + abono), generando un documento de compensación y saldo 0.' },
+      { id: 18, cat: 'SAP FI', q: '¿Para qué se usan FB08 y FBRA en SAP FI?', a: 'FB08 anula un documento contable individual no compensado. FBRA anula una compensación y vuelve a dejar las partidas abiertas.' },
+      { id: 19, cat: 'SAP FI', q: '¿Qué T-Codes permiten consultar partidas de clientes, proveedores y cuentas mayores?', a: 'FBL5N (clientes), FBL1N (proveedores) y FBL3N (cuentas mayores / bancos).' },
+      { id: 20, cat: 'SAP FI', q: '¿Qué es la idempotencia en integraciones financieras hacia SAP?', a: 'Que reenviar el mismo abono o mensaje dos veces por error de red no duplique el documento contable ni afecte el saldo.' },
+      { id: 21, cat: 'TypeScript', q: '¿Qué diferencia hay entre any y unknown en TypeScript?', a: 'any desactiva el chequeo de tipos (peligroso); unknown es seguro porque obliga a validar el tipo (ej. con typeof) antes de usar la variable.' },
+      { id: 22, cat: 'TypeScript', q: '¿Qué retorna una función async en TypeScript / Playwright?', a: 'Una Promise<T>, que se resuelve usando await antes de ejecutar aserciones.' },
+      { id: 23, cat: 'TypeScript', q: '¿Cómo se define un campo opcional en una interface de TypeScript?', a: 'Con un signo de interrogación (?) después del nombre de la propiedad. Ejemplo: monto?: number;' },
+      { id: 24, cat: 'TypeScript', q: '¿Para qué sirve un Union Type en QA?', a: 'Para restringir una variable a valores exactos permitidos, como type Estado = "PENDIENTE" | "PAGADO" | "ANULADO";.' }
     ];
+
     let fcFiltered = [...flashcardsData];
     let fcIndex = 0;
 
@@ -1004,15 +1017,17 @@ Reglas:
       const card = fcFiltered[fcIndex];
       if (!card) return;
       if (mastered) {
-        const wasMastered = state.masteredCards.includes(card.id);
-        if (!wasMastered) {
+        if (!state.masteredCards.includes(card.id)) {
           state.masteredCards.push(card.id);
           addXP(10, 'Tarjeta dominada');
         } else {
           showToast('Ya dominabas esta tarjeta', 'info');
         }
-        // Genera una nueva flashcard dinámica con IA para seguir ampliando conocimiento
-        await generateNewFlashcardWithAI(card.cat);
+        if (getGeminiApiKey()) {
+          await generateNewFlashcardWithAI(card.cat);
+        } else {
+          nextFlashcard();
+        }
       } else {
         state.masteredCards = state.masteredCards.filter(id => id !== card.id);
         saveState();
@@ -1030,16 +1045,17 @@ Reglas:
       if (statusEl) statusEl.classList.remove('hidden');
       if (masterBtn) masterBtn.disabled = true;
 
-      const existingQuestions = flashcardsData.map(c => c.q).slice(-12).join(' | ');
+      const existingQuestions = flashcardsData.map(c => c.q).slice(-14).join(' | ');
       const prompt = `Genera UNA nueva flashcard en español para una entrevista técnica de QA (nivel básico a intermedio) sobre la categoría "${targetCat}".
-Temas posibles según la categoría: Ágil (DoR/DoD, estimación HDU Fibonacci), Jira/Xray (PASSED/FAILED/BLOCKED, bugs objetivos), API/Newman (REST, status codes, CLI, CI/CD), SQL (JOIN, GROUP BY + HAVING, huérfanos, integridad), SAP FI (partidas abiertas/compensadas, conciliación bancaria, abonos, FB08, FBRA, FBL5N, FB03, idempotencia), TypeScript (interfaces, async/await, Promise<T>, any vs unknown vs void, Union Types, Playwright).
+Temas posibles: Ágil (DoR/DoD, estimación HDU), Jira/Xray (PASSED/FAILED/BLOCKED, bugs), API/Newman (REST, status codes, CLI, CI/CD), SQL (JOIN, GROUP BY + HAVING, huérfanos), SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03), TypeScript (interfaces, unknown vs any, async/await, Union Types).
 NO repitas estas preguntas: ${existingQuestions}.
-Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y directa) y "a" (respuesta ideal clara en 2-3 líneas).`;
+Devuelve un objeto JSON con las claves: "cat", "q" y "a".`;
 
       try {
         const payload = {
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: {
+            temperature: 0.9,
             responseMimeType: 'application/json',
             responseSchema: {
               type: 'OBJECT',
@@ -1055,8 +1071,7 @@ Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y dir
         const raw = await callGeminiWithBackoff(payload);
         const newCard = JSON.parse(raw);
         if (newCard && newCard.q && newCard.a) {
-          const id = Date.now();
-          const cardObj = { id, cat: newCard.cat || targetCat, q: newCard.q, a: newCard.a };
+          const cardObj = { id: Date.now(), cat: newCard.cat || targetCat, q: newCard.q, a: newCard.a };
           flashcardsData.push(cardObj);
           const currentFilter = document.getElementById('fcCategoryFilter')?.value || 'all';
           fcFiltered = currentFilter === 'all' ? [...flashcardsData] : flashcardsData.filter(c => c.cat === currentFilter);
@@ -1075,207 +1090,211 @@ Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y dir
       nextFlashcard();
     }
 
-    /* -------------------- QUIZ INTERACTIVO (14 PREGUNTAS) -------------------- */
-    const quizQuestions = [
+    function shuffleFlashcards() {
+      for (let i = fcFiltered.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcFiltered[i], fcFiltered[j]] = [fcFiltered[j], fcFiltered[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+      showToast('Tarjetas barajadas aleatoriamente', 'info');
+    }
+
+    /* -------------------- QUIZ INTERACTIVO (24 PREGUNTAS OFFLINE) -------------------- */
+    const fullQuizBank = [
       {
         topic: 'Ágil / DoR vs DoD',
         q: '¿Qué documento o acuerdo actúa como filtro de ENTRADA antes de aceptar una HDU en un Sprint?',
-        options: [
-          'DoD (Definition of Done)',
-          'DoR (Definition of Ready)',
-          'Test Execution en Xray',
-          'Reporte de Regresión en Newman'
-        ],
+        options: ['DoD (Definition of Done)', 'DoR (Definition of Ready)', 'Test Execution en Xray', 'Reporte de Regresión en Newman'],
         answer: 1,
         explanation: 'El DoR (Definition of Ready) verifica que la HDU esté clara, estimada, con criterios de aceptación testeables y datos/contratos listos antes de empezar el Sprint.'
       },
       {
+        topic: 'Ágil / DoR vs DoD',
+        q: '¿Cuál de estas condiciones pertenece al DoD (Definition of Done)?',
+        options: ['Definir el payload esperado en el refinamiento', 'Tener casos ejecutados en Xray en PASSED y cero bugs críticos abiertos', 'Estimar la HDU en Fibonacci', 'Preguntar al PO quién usará la función'],
+        answer: 1,
+        explanation: 'El DoD es la puerta de salida al final del desarrollo: exige evidencia de calidad, pruebas PASSED y ausencia de defectos críticos antes de pasar a producción.'
+      },
+      {
         topic: 'Ágil / Pesaje HDU',
         q: 'Al pesar una HDU desde QA usando Story Points (Fibonacci), ¿qué factor es clave considerar además de la pantalla visual?',
-        options: [
-          'Solo el número de botones de la interfaz',
-          'Únicamente las horas exactas del desarrollador',
-          'Complejidad de reglas de negocio, integraciones (API/SAP), datos de prueba y riesgo de regresión',
-          'El color del diseño en Figma'
-        ],
+        options: ['Solo el número de botones de la interfaz', 'Únicamente las horas exactas del desarrollador', 'Complejidad de reglas de negocio, integraciones (API/SAP), datos de prueba y riesgo de regresión', 'El color del diseño en Figma'],
         answer: 2,
         explanation: 'QA estima esfuerzo, complejidad, incertidumbre y riesgo: validaciones negativas, APIs, SQL, impacto en SAP y regresión.'
       },
       {
+        topic: 'Ágil / Shift-Left',
+        q: '¿Por qué es valioso hacer preguntas de QA durante la reunión de refinamiento?',
+        options: ['Para retrasar el inicio del Sprint', 'Para detectar vacíos o ambigüedades en los criterios de aceptación antes de programar', 'Para evitar usar Jira', 'Para escribir código en producción'],
+        answer: 1,
+        explanation: 'Detectar ambigüedades antes de desarrollar (Shift-Left) ahorra tiempo, retrabajo y defectos en etapas tardías.'
+      },
+      {
         topic: 'Jira + Xray',
         q: 'Si estás ejecutando una prueba en Xray y el servidor responde 500 Internal Server Error al guardar un dato, ¿qué estado corresponde marcar?',
-        options: [
-          'PASSED',
-          'BLOCKED',
-          'FAILED',
-          'TODO'
-        ],
+        options: ['PASSED', 'BLOCKED', 'FAILED', 'TODO'],
         answer: 2,
         explanation: 'Cuando el sistema bajo prueba falla (error 500 o no cumple un criterio de aceptación), se marca FAILED y se reporta un Bug vinculado a la HDU y a la ejecución.'
       },
       {
         topic: 'Jira + Xray',
         q: '¿Cuándo es correcto usar el estado BLOCKED en una ejecución de Xray?',
-        options: [
-          'Cuando el botón está en otro color',
-          'Cuando no puedes ni siquiera llegar a probar el caso porque una dependencia externa o ambiente está caído',
-          'Cuando ya terminaste todas las pruebas',
-          'Cuando el desarrollador dice que funciona en su máquina'
-        ],
+        options: ['Cuando el botón está en otro color', 'Cuando no puedes ni siquiera llegar a probar el caso porque una dependencia externa o ambiente está caído', 'Cuando ya terminaste todas las pruebas', 'Cuando el desarrollador dice que funciona en su máquina'],
         answer: 1,
         explanation: 'BLOCKED indica un impedimento externo o previo que impide ejecutar los pasos del caso de prueba.'
       },
       {
         topic: 'Jira + Bugs',
         q: '¿Cuál es la mejor práctica para redactar el TÍTULO de un Bug en Jira?',
-        options: [
-          '"Bug grave urgente de severidad alta"',
-          '"No funciona el sistema"',
-          '"[API - Pedidos] PATCH /v1/pedidos/{id}/direccion responde 200 OK pero no actualiza comuna en BD"',
-          '"Revisar pedido 4501 por favor"'
-        ],
+        options: ['"Bug grave urgente de severidad alta"', '"No funciona el sistema"', '"[API - Pedidos] PATCH /v1/pedidos/{id}/direccion responde 200 OK pero no actualiza comuna en BD"', '"Revisar pedido 4501 por favor"'],
         answer: 2,
         explanation: 'El título debe indicar objetivamente el módulo/endpoint, qué falla y bajo qué condición. La severidad se asigna en su campo propio en Jira.'
       },
       {
+        topic: 'Jira + Bugs',
+        q: '¿Qué información hace que un desarrollador pueda reproducir y arreglar tu bug sin tener que devolverte el ticket?',
+        options: ['Solo poner "me falló ayer"', 'Pasos numerados, resultado esperado vs. obtenido, payload/status code y evidencia SQL/captura', 'Únicamente una captura recortada sin URL', 'Escribir "arreglar urgente" en los comentarios'],
+        answer: 1,
+        explanation: 'La reproducibilidad y evidencia técnica (API + BD) reducen el tiempo de ida y vuelta entre QA y Desarrollo.'
+      },
+      {
         topic: 'API REST',
         q: 'Envías una petición a una API protegida SIN el token en el header Authorization (o con el token vencido). ¿Qué código HTTP es el estándar REST?',
-        options: [
-          '200 OK',
-          '400 Bad Request',
-          '401 Unauthorized',
-          '404 Not Found'
-        ],
+        options: ['200 OK', '400 Bad Request', '401 Unauthorized', '404 Not Found'],
         answer: 2,
         explanation: '401 Unauthorized indica que falta autenticación o el token es inválido/expirado. 403 Forbidden es cuando sí estás autenticado pero sin permisos.'
       },
       {
         topic: 'API REST',
         q: '¿Qué código HTTP indica un choque con una regla de negocio o estado actual (ej. anular un pedido ya despachado)?',
-        options: [
-          '201 Created',
-          '409 Conflict',
-          '302 Found',
-          '204 No Content'
-        ],
+        options: ['201 Created', '409 Conflict', '302 Found', '204 No Content'],
         answer: 1,
         explanation: '409 Conflict representa una incompatibilidad entre la solicitud y el estado actual del recurso en el servidor.'
       },
       {
+        topic: 'API REST',
+        q: '¿Qué código HTTP esperas normalmente al crear un nuevo recurso exitosamente con POST?',
+        options: ['201 Created', '400 Bad Request', '404 Not Found', '500 Internal Server Error'],
+        answer: 0,
+        explanation: '201 Created indica que la solicitud tuvo éxito y se creó uno o más recursos nuevos.'
+      },
+      {
         topic: 'Newman / CI-CD',
         q: '¿Cuál es la principal ventaja de usar Newman junto con colecciones de Postman?',
-        options: [
-          'Reemplazar la base de datos SQL',
-          'Ejecutar colecciones de API por línea de comandos (CLI) para automatizarlas en pipelines CI/CD y generar reportes',
-          'Corregir automáticamente el código fuente del backend',
-          'Diseñar interfaces gráficas para usuarios finales'
-        ],
+        options: ['Reemplazar la base de datos SQL', 'Ejecutar colecciones de API por línea de comandos (CLI) para automatizarlas en pipelines CI/CD y generar reportes', 'Corregir automáticamente el código fuente del backend', 'Diseñar interfaces gráficas para usuarios finales'],
         answer: 1,
         explanation: 'Newman corre colecciones de Postman sin interfaz gráfica, ideal para ejecuciones rápidas y pipelines automatizados (CI/CD).'
       },
       {
         topic: 'SQL para QA',
         q: 'En SQL, ¿qué cláusula debes usar para filtrar grupos repetidos DESPUÉS de aplicar GROUP BY y COUNT(*)?',
-        options: [
-          'WHERE COUNT(*) > 1',
-          'ORDER BY COUNT(*) > 1',
-          'HAVING COUNT(*) > 1',
-          'JOIN COUNT(*) > 1'
-        ],
+        options: ['WHERE COUNT(*) > 1', 'ORDER BY COUNT(*) > 1', 'HAVING COUNT(*) > 1', 'JOIN COUNT(*) > 1'],
         answer: 2,
         explanation: 'WHERE filtra filas antes de agrupar; HAVING filtra grupos ya agregados por GROUP BY y COUNT(*).'
       },
       {
         topic: 'SQL para QA',
         q: '¿Qué consulta te permite encontrar pedidos huérfanos cuyo id_cliente no existe en la tabla clientes?',
-        options: [
-          'INNER JOIN ... WHERE c.id_cliente IS NULL',
-          'LEFT JOIN clientes c ON p.id_cliente = c.id_cliente WHERE c.id_cliente IS NULL',
-          'DELETE FROM pedidos WHERE id_cliente IS NULL',
-          'SELECT COUNT(*) FROM clientes'
-        ],
+        options: ['INNER JOIN ... WHERE c.id_cliente IS NULL', 'LEFT JOIN clientes c ON p.id_cliente = c.id_cliente WHERE c.id_cliente IS NULL', 'DELETE FROM pedidos WHERE id_cliente IS NULL', 'SELECT COUNT(*) FROM clientes'],
         answer: 1,
         explanation: 'Un LEFT JOIN mantiene todos los pedidos y, al filtrar WHERE c.id_cliente IS NULL, revela los que no tienen coincidencia en la tabla padre.'
       },
       {
+        topic: 'SQL para QA',
+        q: '¿Qué devuelve un INNER JOIN entre dos tablas?',
+        options: ['Todas las filas de ambas tablas aunque no coincidan', 'Solo las filas que tienen coincidencia en la condición ON en ambas tablas', 'Solo los registros duplicados', 'Únicamente los valores NULL'],
+        answer: 1,
+        explanation: 'INNER JOIN cruza y retorna únicamente los registros que existen en ambos lados según la llave de relación.'
+      },
+      {
+        topic: 'SQL para QA',
+        q: 'Si una API responde 200 OK al actualizar una comuna, ¿cuál es el paso correcto de QA en BD?',
+        options: ['Confiar en el 200 OK y cerrar la prueba', 'Ejecutar un SELECT filtrando por el id_pedido para confirmar que el dato persistió correctamente', 'Borrar la tabla completa', 'Reiniciar el servidor'],
+        answer: 1,
+        explanation: 'Validar persistencia con SELECT evita aprobar bugs silenciosos donde la API dice éxito pero no guarda el cambio real.'
+      },
+      {
         topic: 'SAP FI',
         q: 'En SAP FI, ¿cuál es la diferencia entre una Partida Abierta y una Partida Compensada?',
-        options: [
-          'La abierta ya está pagada y la compensada está pendiente',
-          'La abierta está pendiente de pago/cruce (con saldo); la compensada ya se cruzó con su contrapartida y tiene documento de compensación',
-          'No existe diferencia',
-          'La partida abierta se borra con DELETE al final del mes'
-        ],
+        options: ['La abierta ya está pagada y la compensada está pendiente', 'La abierta está pendiente de pago/cruce (con saldo); la compensada ya se cruzó con su contrapartida y tiene documento de compensación', 'No existe diferencia', 'La partida abierta se borra con DELETE al final del mes'],
         answer: 1,
         explanation: 'Las partidas abiertas tienen saldo pendiente; al cruzarse (ej. factura + abono) pasan a compensadas con saldo 0 si el pago fue total.'
       },
       {
         topic: 'SAP FI',
         q: 'Si necesitas anular un documento contable individual que NO está compensado en SAP, ¿qué T-Code se utiliza?',
-        options: [
-          'FB08',
-          'FBRA',
-          'FBL5N',
-          'FB03'
-        ],
+        options: ['FB08', 'FBRA', 'FBL5N', 'FB03'],
         answer: 0,
         explanation: 'FB08 anula un documento individual no compensado. FBRA anula una compensación (y permite reabrir partidas).'
       },
       {
         topic: 'SAP FI',
         q: '¿Qué T-Code usas para anular una COMPENSACIÓN y volver a dejar las partidas abiertas?',
-        options: [
-          'FBL1N',
-          'FB08',
-          'FBRA',
-          'FBL3N'
-        ],
+        options: ['FBL1N', 'FB08', 'FBRA', 'FBL3N'],
         answer: 2,
         explanation: 'FBRA rompe el cruce de partidas compensadas para dejarlas nuevamente abiertas (y opcionalmente revertir el documento).'
       },
       {
         topic: 'SAP FI / Integración',
         q: '¿Qué garantiza la idempotencia en una API que envía abonos bancarios hacia SAP?',
-        options: [
-          'Que el abono se duplique si hay error de red',
-          'Que si el mismo abono se reenvía dos veces, el sistema no duplica el documento contable ni el saldo',
-          'Que siempre responda 500 Internal Server Error',
-          'Que elimine los registros de auditoría'
-        ],
+        options: ['Que el abono se duplique si hay error de red', 'Que si el mismo abono se reenvía dos veces, el sistema no duplica el documento contable ni el saldo', 'Que siempre responda 500 Internal Server Error', 'Que elimine los registros de auditoría'],
         answer: 1,
         explanation: 'La idempotencia evita duplicados ante reintentos de red o reenvíos accidentales en flujos financieros.'
       },
       {
         topic: 'TypeScript para QA',
         q: '¿Cuál es la ventaja principal de usar unknown en lugar de any al recibir datos dinámicos de una API en TypeScript?',
-        options: [
-          'unknown desactiva todas las validaciones de compilación',
-          'unknown obliga a validar el tipo del dato antes de usarlo, evitando errores en tiempo de ejecución',
-          'any solo sirve para números',
-          'unknown convierte automáticamente JSON a SQL'
-        ],
+        options: ['unknown desactiva todas las validaciones de compilación', 'unknown obliga a validar el tipo del dato antes de usarlo, evitando errores en tiempo de ejecución', 'any solo sirve para números', 'unknown convierte automáticamente JSON a SQL'],
         answer: 1,
         explanation: 'A diferencia de any, unknown mantiene la seguridad de tipos exigiendo comprobar el tipo (por ejemplo con typeof o type guards) antes de acceder a sus propiedades.'
       },
       {
         topic: 'TypeScript para QA',
         q: 'En automatización de pruebas con Playwright y TypeScript, ¿qué retorna una función declarada como async?',
-        options: [
-          'Un valor booleano inmediato',
-          'Una Promise (promesa) que se resuelve con await',
-          'Un archivo HTML',
-          'Un código HTTP 200'
-        ],
+        options: ['Un valor booleano inmediato', 'Una Promise (promesa) que se resuelve con await', 'Un archivo HTML', 'Un código HTTP 200'],
         answer: 1,
         explanation: 'Toda función async retorna una Promise<T>; usar await permite esperar a que la petición o acción en la UI termine antes de validar la aserción.'
+      },
+      {
+        topic: 'TypeScript para QA',
+        q: '¿Cómo se define en TypeScript una propiedad opcional dentro de una interface?',
+        options: ['Con un signo de exclamación (!)', 'Con un signo de interrogación (?) después del nombre de la propiedad', 'Escribiendo "optional" al final', 'No es posible en TypeScript'],
+        answer: 1,
+        explanation: 'Por ejemplo: monto?: number; indica que la propiedad monto puede estar presente (number) o venir ausente (undefined).'
+      },
+      {
+        topic: 'TypeScript para QA',
+        q: '¿Para qué sirve un Union Type como type Estado = "PENDIENTE" | "PAGADO" | "ANULADO";?',
+        options: ['Para borrar registros en SQL', 'Para restringir una variable a valores exactos permitidos y evitar errores de tipeo', 'Para convertir un número en fecha', 'Para ejecutar Newman'],
+        answer: 1,
+        explanation: 'Los Union Types ayudan a validar estados de negocio exactos en tiempo de compilación.'
       }
     ];
 
+    let quizQuestions = [...fullQuizBank];
     let quizIdx = 0;
     let quizScore = 0;
     let quizAnswered = false;
     let seenQuizQuestions = [];
     let quizRound = 1;
+
+    function startRandomQuiz(count = 8) {
+      const shuffled = [...fullQuizBank].sort(() => Math.random() - 0.5);
+      quizQuestions = shuffled.slice(0, Math.min(count, shuffled.length));
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+      showToast(`Ronda aleatoria de ${quizQuestions.length} preguntas lista`, 'info');
+    }
+
+    function startFullQuiz() {
+      quizQuestions = [...fullQuizBank];
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+      showToast(`Quiz completo (${quizQuestions.length} preguntas) cargado`, 'info');
+    }
 
     function renderQuizQuestion() {
       const q = quizQuestions[quizIdx];
@@ -1376,25 +1395,30 @@ Devuelve un objeto JSON con las claves: "cat" (texto), "q" (pregunta breve y dir
     }
 
     async function generateNewQuizWithAI() {
+      if (!getGeminiApiKey()) {
+        openApiModal();
+        showToast('Configura tu API Key para generar preguntas con IA', 'warning');
+        return;
+      }
       const btn = document.getElementById('quizAiBtn');
       const originalHtml = btn ? btn.innerHTML : '';
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Generando...';
       }
+      showToast('Generando nuevas preguntas con IA...', 'info');
 
-      try {
-        const recentSeen = [...quizQuestions.map(q => q.q), ...seenQuizQuestions].slice(-20).join(' | ');
-        const dynamicPrompt = `Ronda #${quizRound} (semilla ${Date.now()}).
-Genera exactamente 6 preguntas COMPLETAMENTE NUEVAS y diferentes de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
-NO repitas ni parafrasees ninguna de estas preguntas anteriores: ${recentSeen}.
-Cubre estos temas (1 por cada uno):
+      const recentSeen = [...quizQuestions.map(q => q.q), ...seenQuizQuestions].slice(-20).join(' | ');
+      const dynamicPrompt = `Ronda #${quizRound} (semilla ${Date.now()}).
+Genera exactamente 6 preguntas COMPLETAMENTE NUEVAS de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
+NO repitas ni parafrasees ninguna de estas preguntas: ${recentSeen}.
+Cubre estos 6 temas (1 por cada uno):
 1. Ágil / DoR vs DoD / Pesaje HDU
 2. Jira + Xray / Reporte de Bugs
 3. API REST y Newman CLI
 4. SQL para QA (JOIN, GROUP BY + HAVING, duplicados o huérfanos)
 5. SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03)
-6. TypeScript para QA (interfaces, async/await, Promise<T>, any vs unknown, Union Types, Playwright)
+6. TypeScript para QA (interfaces, unknown vs any, async/await, Union Types)
 
 Devuelve un arreglo JSON donde cada objeto tenga:
 - "topic": tema corto
@@ -1403,6 +1427,7 @@ Devuelve un arreglo JSON donde cada objeto tenga:
 - "answer": índice numérico (0, 1, 2 o 3) de la opción correcta
 - "explanation": explicación breve y clara de por qué es la correcta.`;
 
+      try {
         const payload = {
           contents: [{ role: 'user', parts: [{ text: dynamicPrompt }] }],
           generationConfig: {
@@ -1431,18 +1456,15 @@ Devuelve un arreglo JSON donde cada objeto tenga:
             if (!seenQuizQuestions.includes(q.q)) seenQuizQuestions.push(q.q);
           });
           quizRound++;
-          quizQuestions.length = 0;
-          generated.forEach(item => {
-            if (item.q && Array.isArray(item.options) && item.options.length === 4) {
-              quizQuestions.push({
-                topic: item.topic || 'QA General',
-                q: item.q,
-                options: item.options,
-                answer: Math.min(3, Math.max(0, Number(item.answer) || 0)),
-                explanation: item.explanation || ''
-              });
-            }
-          });
+          quizQuestions = generated
+            .filter(item => item.q && Array.isArray(item.options) && item.options.length === 4)
+            .map(item => ({
+              topic: item.topic || 'QA General',
+              q: item.q,
+              options: item.options,
+              answer: Math.min(3, Math.max(0, Number(item.answer) || 0)),
+              explanation: item.explanation || ''
+            }));
           quizIdx = 0;
           quizScore = 0;
           renderQuizQuestion();
@@ -1451,7 +1473,7 @@ Devuelve un arreglo JSON donde cada objeto tenga:
           throw new Error('Formato inválido');
         }
       } catch (e) {
-        showToast('No se pudo generar el nuevo Quiz. Intenta de nuevo.', 'warning');
+        showToast('No se pudo generar el nuevo Quiz. Revisa tu API Key.', 'warning');
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -1459,6 +1481,67 @@ Devuelve un arreglo JSON donde cada objeto tenga:
         }
       }
     }
+    /* -------------------- CONSTRUCTOR DE BUG EN JIRA -------------------- */
+    function fillExampleBug() {
+      document.getElementById('bugTitle').value = '[API - Pedidos] PATCH /v1/pedidos/{id}/direccion responde 200 OK pero no actualiza la comuna en BD';
+      document.getElementById('bugExpected').value = 'La API debe responder 200 OK con la comuna "Providencia" y actualizar el registro en la tabla direcciones_envio.';
+      document.getElementById('bugActual').value = 'La API responde 200 OK, pero al ejecutar SELECT en direcciones_envio la comuna sigue siendo la anterior.';
+      showToast('Ejemplo profesional cargado', 'info');
+    }
+
+    function evaluateBug() {
+      const title = document.getElementById('bugTitle').value.trim();
+      const expected = document.getElementById('bugExpected').value.trim();
+      const actual = document.getElementById('bugActual').value.trim();
+      const fb = document.getElementById('bugFeedback');
+
+      if (!title || !expected || !actual) {
+        fb.classList.remove('hidden');
+        fb.className = 'rounded-xl p-4 text-xs leading-relaxed border bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-200';
+        fb.innerHTML = '<strong><i class="fa-solid fa-triangle-exclamation mr-1"></i>Completa los 3 campos</strong> antes de evaluar tu reporte.';
+        return;
+      }
+
+      let score = 0;
+      const tips = [];
+      const badWords = /(grave|urgente|severidad|critico|crítico)/i;
+      if (!badWords.test(title) && title.length >= 25) {
+        score++;
+        tips.push('<span class="text-emerald-600 dark:text-emerald-400">✔ Título objetivo y descriptivo (sin subjetividad).</span>');
+      } else {
+        tips.push('<span class="text-amber-600 dark:text-amber-400">⚠ Evita palabras como "grave/urgente" en el título y detalla qué falla.</span>');
+      }
+      if (/(200|bd|base de datos|direcciones_envio|comuna|providencia)/i.test(expected)) {
+        score++;
+        tips.push('<span class="text-emerald-600 dark:text-emerald-400">✔ Resultado esperado verificable (API + BD).</span>');
+      } else {
+        tips.push('<span class="text-amber-600 dark:text-amber-400">⚠ Incluye qué esperas en la respuesta HTTP y en la tabla SQL.</span>');
+      }
+      if (/(200|select|antigua|anterior|no actualiza|persiste|direcciones_envio)/i.test(actual)) {
+        score++;
+        tips.push('<span class="text-emerald-600 dark:text-emerald-400">✔ Resultado obtenido basado en evidencia objetiva.</span>');
+      } else {
+        tips.push('<span class="text-amber-600 dark:text-amber-400">⚠ Menciona explícitamente que respondió 200 OK pero el SELECT no mostró el cambio.</span>');
+      }
+
+      fb.classList.remove('hidden');
+      fb.className = `rounded-xl p-4 text-xs leading-relaxed border space-y-1.5 ${
+        score === 3
+          ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30'
+          : 'bg-indigo-50 dark:bg-indigo-500/10 border-indigo-200 dark:border-indigo-500/30'
+      }`;
+      fb.innerHTML = `<div class="font-bold">Puntaje de reporte: ${score}/3</div>${tips.map(t => `<div>${t}</div>`).join('')}`;
+
+      if (score >= 3 && !state.bugEvaluated) {
+        state.bugEvaluated = true;
+        addXP(25, '¡Bug redactado a nivel profesional!');
+      }
+    }
+
+    /* -------------------- ROLEPLAY DINÁMICO CON CAMILA (IA EN VIVO) -------------------- */
+    let rpChatHistory = [];
+    let rpUiMessages = [];
+    let rpIsLoading = false;
 
     function formatRoleplayText(text) {
       return text
@@ -1494,8 +1577,9 @@ Devuelve un arreglo JSON donde cada objeto tenga:
         if (msg.sender === 'error') {
           return `
             <div class="flex justify-center">
-              <div class="max-w-[95%] rounded-xl px-3.5 py-2 bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs">
-                <i class="fa-solid fa-triangle-exclamation mr-1"></i>${formatRoleplayText(msg.text)}
+              <div class="max-w-[95%] rounded-xl px-3.5 py-2 bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs flex flex-col items-center gap-2 text-center">
+                <span><i class="fa-solid fa-triangle-exclamation mr-1"></i>${formatRoleplayText(msg.text)}</span>
+                ${msg.needsKey ? '<button onclick="openApiModal()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition"><i class="fa-solid fa-key mr-1"></i>Configurar API Key</button>' : ''}
               </div>
             </div>`;
         }
@@ -1524,6 +1608,15 @@ Devuelve un arreglo JSON donde cada objeto tenga:
       const topic = document.getElementById('rpTopicSelect')?.value || 'Mix Completo';
       rpChatHistory = [];
       rpUiMessages = [];
+      if (!getGeminiApiKey()) {
+        rpUiMessages.push({
+          sender: 'error',
+          needsKey: true,
+          text: 'Para conversar en vivo con Camila (IA), primero configura tu API Key gratuita de Google AI Studio.'
+        });
+        renderRoleplayMessages();
+        return;
+      }
       renderRoleplayMessages();
       setRoleplayLoading(true);
 
@@ -1538,12 +1631,7 @@ Devuelve un arreglo JSON donde cada objeto tenga:
         rpChatHistory.push({ role: 'model', parts: [{ text: reply }] });
         rpUiMessages.push({ sender: 'camila', text: reply });
       } catch (e) {
-        rpUiMessages.push({
-          sender: 'error',
-          text: e.message === 'NO_API_KEY'
-            ? 'Para activar a Camila (IA), haz clic en el ícono de llave (arriba a la derecha) y pega tu API Key gratuita de Google AI Studio. Se guarda solo en tu navegador.'
-            : 'No se pudo conectar con Camila en este momento. Verifica tu API Key o tu conexión e intenta reiniciar.'
-        });
+        rpUiMessages.push({ sender: 'error', needsKey: true, text: `No se pudo conectar con Camila (${e.message || 'error de red'}). Revisa tu API Key.` });
       } finally {
         setRoleplayLoading(false);
         renderRoleplayMessages();
@@ -1552,6 +1640,10 @@ Devuelve un arreglo JSON donde cada objeto tenga:
 
     async function sendRoleplayMessage() {
       if (rpIsLoading) return;
+      if (!getGeminiApiKey()) {
+        openApiModal();
+        return;
+      }
       const input = document.getElementById('rpUserInput');
       const userText = input.value.trim();
       if (!userText) {
@@ -1576,7 +1668,7 @@ Devuelve un arreglo JSON donde cada objeto tenga:
         addXP(15, 'Respuesta enviada en entrevista');
       } catch (e) {
         rpChatHistory.pop();
-        rpUiMessages.push({ sender: 'error', text: 'Error al obtener la respuesta de Camila. Intenta enviar tu mensaje nuevamente.' });
+        rpUiMessages.push({ sender: 'error', text: `Error al obtener la respuesta de Camila (${e.message || 'error de red'}).` });
       } finally {
         setRoleplayLoading(false);
         renderRoleplayMessages();
