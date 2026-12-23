@@ -86,7 +86,7 @@
             </div>
             <div>
               <h1 class="text-lg font-extrabold tracking-tight leading-tight">QA Prep Studio</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Ágil · Jira/Xray · API/Newman · SQL · SAP FI · TypeScript · Playwright</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ágil · Jira/Xray · API/Newman · SQL · SAP FI · TypeScript · Playwright · Git/CI-CD · Técnicas QA</p>
             </div>
           </div>
           <!-- Mobile Theme Toggle -->
@@ -174,6 +174,8 @@
           <button data-filter="sap" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">SAP FI</button>
           <button data-filter="ts" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">TypeScript</button>
           <button data-filter="pw" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">Playwright</button>
+          <button data-filter="git" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">Git / CI-CD</button>
+          <button data-filter="tecnicas" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">Técnicas QA</button>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
             <option value="SAP FI">SAP FI</option>
             <option value="TypeScript">TypeScript</option>
             <option value="Playwright">Playwright</option>
+            <option value="Git / CI-CD">Git / CI-CD</option>
+            <option value="Técnicas QA">Técnicas QA</option>
           </select>
         </div>
       </div>
@@ -275,7 +279,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-xl font-bold">Quiz Gamificado de Entrevista</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Banco de 28 preguntas con retroalimentación inmediata (+20 XP por acierto) + Quiz dinámico con IA.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Banco de 36 preguntas con retroalimentación inmediata (+20 XP por acierto) + Quiz dinámico con IA.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="quizAiBtn" onclick="generateNewQuizWithAI()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white shadow-sm transition">
@@ -285,10 +289,10 @@
               <i class="fa-solid fa-shuffle mr-1"></i> Ronda rápida (8)
             </button>
             <button onclick="startFullQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-              Todas (28)
+              Todas (36)
             </button>
             <span id="quizScorePill" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
-              Puntaje: 0 / 28
+              Puntaje: 0 / 36
             </span>
           </div>
         </div>
@@ -416,7 +420,7 @@
             </div>
             <div class="flex items-center gap-2">
               <select id="rpTopicSelect" onchange="resetRoleplayChat()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                <option value="Mix Completo (Ágil, Jira/Xray, API/Newman, SQL, SAP FI, TypeScript y Playwright)">Mix Completo</option>
+                <option value="Mix Completo (Ágil, Jira/Xray, API/Newman, SQL, SAP FI, TypeScript, Playwright, Git/CI-CD y Técnicas QA)">Mix Completo</option>
                 <option value="Flujo Ágil, DoR, DoD y Pesaje de HDU">Ágil / DoR-DoD</option>
                 <option value="Jira + Xray y reporte de Bugs">Jira / Xray</option>
                 <option value="Pruebas de API REST y Newman">API / Newman</option>
@@ -424,6 +428,8 @@
                 <option value="SAP FI (partidas abiertas/compensadas, abonos, FB08, FBRA)">SAP FI</option>
                 <option value="TypeScript para QA (interfaces, unknown vs any, async/await, Playwright)">TypeScript para QA</option>
                 <option value="Playwright (locators resilientes, auto-waiting, POM y pruebas de API)">Playwright (E2E y API)</option>
+                <option value="Git y CI/CD básico para QA (ramas, PR, conflictos y GitHub Actions)">Git / CI-CD</option>
+                <option value="Técnicas y tácticas de prueba QA (equivalencia, valores límite, smoke/sanity/regresión, severidad vs prioridad)">Técnicas QA</option>
               </select>
               <button onclick="resetRoleplayChat()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition text-xs" title="Reiniciar entrevista">
                 <i class="fa-solid fa-rotate-right"></i>
@@ -604,6 +610,10 @@
         title: '1. Flujo Ágil, DoR, DoD y Pesaje de HDU',
         subtitle: 'Scrum aplicado a QA, criterios de aceptación y estimación Fibonacci',
         html: `
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-xs mb-4">
+            <strong class="text-indigo-700 dark:text-indigo-300">¿Qué es Ágil / Scrum y para qué se usa?</strong>
+            <p class="mt-1"><strong>Scrum</strong> es un marco de trabajo ágil que divide el desarrollo en ciclos cortos llamados <strong>Sprints</strong> (1 a 2 semanas) para entregar valor frecuente. Se usa para adaptarse rápido a los cambios, mejorar la colaboración entre negocio, desarrollo y QA, y detectar defectos temprano.</p>
+          </div>
           <p class="text-sm leading-relaxed mb-4">En <strong>Scrum</strong> se trabaja en ciclos cortos llamados <strong>Sprints</strong> (1 a 2 semanas). QA no espera al final para probar: participa desde el inicio para prevenir defectos (<em>Shift-Left Testing</em>).</p>
           <div class="overflow-x-auto mb-5 rounded-xl border border-slate-200 dark:border-slate-700">
             <table class="w-full text-sm text-left">
@@ -648,6 +658,16 @@
         title: '2. Gestión de Pruebas en Jira + Xray',
         subtitle: 'Trazabilidad HDU → Test → Test Execution, estados y estructura de un Bug profesional',
         html: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30">
+              <strong class="text-indigo-700 dark:text-indigo-300">¿Qué es Jira y para qué se usa?</strong>
+              <p class="mt-1">Es una plataforma de gestión de proyectos ágiles (Scrum/Kanban) usada por equipos de desarrollo y QA para planificar Sprints, organizar tareas e Historias de Usuario (HDU), hacer seguimiento en tableros y registrar/gestionar Bugs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30">
+              <strong class="text-cyan-700 dark:text-cyan-300">¿Qué es Xray y para qué se usa?</strong>
+              <p class="mt-1">Es un plugin/extensión de gestión de pruebas (Test Management) integrado dentro de Jira. Sirve para crear casos de prueba, agruparlos en ejecuciones (Test Execution), registrar resultados (<code>PASSED</code>/<code>FAILED</code>/<code>BLOCKED</code>) y mantener trazabilidad total con las HDU y Bugs.</p>
+            </div>
+          </div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold mb-4">
             <span class="px-3 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">HDU (Jira)</span>
             <i class="fa-solid fa-arrow-right text-slate-400"></i>
@@ -679,6 +699,16 @@
         title: '3. Pruebas de API REST / JSON y Newman',
         subtitle: 'Métodos HTTP, códigos de estado, aserciones en Postman y CLI de Newman para CI/CD',
         html: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30">
+              <strong class="text-emerald-700 dark:text-emerald-300">¿Qué es una API REST y para qué se usa?</strong>
+              <p class="mt-1">Es una interfaz que permite comunicar distintos sistemas (frontend, backend, apps móviles o SAP) mediante peticiones HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) intercambiando datos en formato <strong>JSON</strong>. QA la prueba para validar reglas de negocio, seguridad y datos sin depender de la interfaz gráfica.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30">
+              <strong class="text-cyan-700 dark:text-cyan-300">¿Qué es Newman y para qué se usa?</strong>
+              <p class="mt-1">Es la herramienta oficial de línea de comandos (<strong>CLI</strong>) de Postman. Sirve para ejecutar colecciones de pruebas de API de forma automática sin abrir la interfaz gráfica, generar reportes (CLI/HTML) e integrarlas en pipelines de <strong>CI/CD</strong>.</p>
+            </div>
+          </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-4">
             <div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30"><strong>200 / 201</strong><br>OK / Created</div>
             <div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30"><strong>400</strong><br>Bad Request (datos inválidos)</div>
@@ -719,6 +749,10 @@ pm.test("La comuna se actualizó correctamente", () => {
         title: '4. Búsquedas en Base de Datos (SQL para QA)',
         subtitle: 'Validación de integridad, cruces con JOIN, duplicados y registros huérfanos',
         html: `
+          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-xs mb-4">
+            <strong class="text-amber-700 dark:text-amber-300">¿Qué es SQL y para qué se usa?</strong>
+            <p class="mt-1"><strong>SQL</strong> (<em>Structured Query Language</em>) es el lenguaje estándar para consultar y gestionar bases de datos relacionales. En QA se usa para validar que los datos realmente se guardaron, detectar duplicados, encontrar registros huérfanos y verificar la integridad después de probar una API o interfaz.</p>
+          </div>
           <p class="text-sm leading-relaxed mb-3">SQL es tu <strong>fuente de verdad</strong>: permite confirmar que lo que respondió la API realmente quedó persistido sin duplicados ni inconsistencias.</p>
           <div class="space-y-3">
             <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
@@ -762,6 +796,10 @@ WHERE c.id_cliente IS NULL;</pre>
         title: '5. SAP FI: Conciliación, Partidas y Anulaciones',
         subtitle: 'Partidas abiertas vs compensadas, abonos, FB08 vs FBRA, T-Codes y edge cases',
         html: `
+          <div class="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/30 text-xs mb-4">
+            <strong class="text-purple-700 dark:text-purple-300">¿Qué es SAP y para qué se usa?</strong>
+            <p class="mt-1"><strong>SAP</strong> es un sistema ERP (<em>Enterprise Resource Planning</em>) que centraliza la gestión financiera, logística, comercial y de recursos humanos de una empresa. Su módulo <strong>SAP FI (Financial Accounting)</strong> se usa para registrar la contabilidad, gestionar facturas de clientes/proveedores, conciliar abonos bancarios y mantener trazabilidad auditable de cada movimiento.</p>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
             <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-amber-600 dark:text-amber-400">Partida Abierta</strong><p class="mt-1">Movimiento pendiente de pago o cierre (ej. factura emitida sin pagar o abono sin asociar). Tiene saldo pendiente.</p></div>
             <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-emerald-600 dark:text-emerald-400">Partida Compensada</strong><p class="mt-1">Ya se cruzó contra su contrapartida (factura + abono). Genera un número de documento de compensación y saldo <code>0</code>.</p></div>
@@ -798,6 +836,10 @@ WHERE c.id_cliente IS NULL;</pre>
         title: '6. TypeScript para QA (Automatización & API)',
         subtitle: 'Interfaces, async/await, any vs unknown, Union Types y uso con Playwright',
         html: `
+          <div class="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30 text-xs mb-4">
+            <strong class="text-cyan-700 dark:text-cyan-300">¿Qué es TypeScript y para qué se usa?</strong>
+            <p class="mt-1">Es un superconjunto de JavaScript desarrollado por Microsoft que añade <strong>tipado estático</strong>. En QA se usa junto con frameworks como <strong>Playwright</strong> o Cypress para definir la estructura exacta de respuestas JSON (<code>interface</code>), obtener mejor autocompletado y detectar errores <em>antes</em> de ejecutar las pruebas.</p>
+          </div>
           <p class="text-sm leading-relaxed mb-4">Hoy en día la mayoría de los frameworks modernos de automatización QA (como <strong>Playwright</strong> y <strong>Cypress</strong>) usan <strong>TypeScript</strong> porque el tipado estático detecta errores de contrato y tipos <em>antes</em> de ejecutar las pruebas.</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-4">
             <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-rose-600 dark:text-rose-400">any</strong><p class="mt-1">Apaga el chequeo de tipos (permite todo). Úsalo lo menos posible en QA porque oculta errores reales.</p></div>
@@ -839,6 +881,10 @@ interface PedidoResponse {
         title: '7. Playwright (Automatización E2E y API)',
         subtitle: 'Locators recomendados, auto-waiting, aserciones web-first y Page Object Model',
         html: `
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-xs mb-4">
+            <strong class="text-emerald-700 dark:text-emerald-300">¿Qué es Playwright y para qué se usa?</strong>
+            <p class="mt-1">Es un framework moderno de automatización de pruebas creado por Microsoft para probar aplicaciones web (E2E) en Chromium, Firefox y WebKit, y también <strong>APIs</strong>. Se usa por su velocidad, <strong>auto-waiting</strong> (evita esperas fijas), soporte nativo para TypeScript y herramientas de depuración visual.</p>
+          </div>
           <p class="text-sm leading-relaxed mb-4"><strong>Playwright</strong> es un framework moderno de automatización para Chromium, Firefox y WebKit. Destaca por su <strong>auto-waiting</strong> (espera automáticamente a que el elemento sea visible y accionable), velocidad y soporte nativo para <strong>TypeScript</strong> y pruebas de <strong>API</strong>.</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-4">
             <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-emerald-600 dark:text-emerald-400">Locators resilientes</strong><p class="mt-1">Prioriza <code>getByRole</code>, <code>getByLabel</code> y <code>getByText</code> (o <code>getByTestId</code>) antes que selectores XPath/CSS frágiles.</p></div>
@@ -874,6 +920,82 @@ test('Login exitoso redirige al dashboard', async ({ page }) => {
   expect(body.estado).toBe('PAGADO');
 });</pre>
             </div>
+          </div>
+        `
+      },
+      {
+        id: 'git',
+        tag: 'git',
+        icon: 'fa-code-branch',
+        color: 'indigo',
+        title: '8. Git & CI/CD básico para QA',
+        subtitle: 'Control de versiones, ramas, Pull Requests, conflictos y GitHub Actions',
+        html: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30">
+              <strong class="text-indigo-700 dark:text-indigo-300">¿Qué es Git y para qué se usa?</strong>
+              <p class="mt-1">Es un sistema de control de versiones distribuido que guarda el historial de cambios en el código y en tus scripts de pruebas. Permite trabajar en equipo usando ramas sin pisar el trabajo de los demás.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30">
+              <strong class="text-cyan-700 dark:text-cyan-300">¿Qué es CI/CD y GitHub Actions?</strong>
+              <p class="mt-1"><strong>CI/CD</strong> automatiza la integración y despliegue de código. En QA se usa (ej. con <strong>GitHub Actions</strong>) para ejecutar automáticamente suites de <strong>Newman</strong> o <strong>Playwright</strong> en cada <em>Pull Request</em> o despliegue.</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
+              <div class="flex items-center justify-between px-4 py-2 bg-slate-800 text-xs">
+                <span class="font-mono text-indigo-400">Flujo diario de Git para QA</span>
+                <button onclick="copyCode('codeGitFlow')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 transition text-xs"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
+              <pre id="codeGitFlow" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed">git checkout -b test/login-playwright
+git add .
+git commit -m "test: agrega validación E2E de login"
+git push origin test/login-playwright</pre>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
+              <div class="flex items-center justify-between px-4 py-2 bg-slate-800 text-xs">
+                <span class="font-mono text-emerald-400">Ejemplo GitHub Actions (Playwright + Newman)</span>
+                <button onclick="copyCode('codeGhActions')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 transition text-xs"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
+              <pre id="codeGhActions" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed">name: QA Automated Tests
+on: [push, pull_request]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npx playwright test</pre>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'tecnicas',
+        tag: 'tecnicas',
+        icon: 'fa-clipboard-check',
+        color: 'amber',
+        title: '9. Tácticas y Técnicas de Prueba QA',
+        subtitle: 'Partición de equivalencia, valores límite, Smoke/Sanity/Regresión y Severidad vs Prioridad',
+        html: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <strong class="text-indigo-600 dark:text-indigo-400">Partición de Equivalencia</strong>
+              <p class="mt-1">Divide los datos de entrada en grupos válidos e inválidos que deberían comportarse igual (ej. edad válida 18–65, inválidas &lt;18 y &gt;65) para no probar cada número uno por uno.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              <strong class="text-cyan-600 dark:text-cyan-400">Valores Límite (Boundary Value)</strong>
+              <p class="mt-1">Prueba exactamente los bordes donde suelen ocurrir más bugs (ej. para rango 18–65, probar <strong>17, 18, 65 y 66</strong>).</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs mb-4">
+            <div class="p-3 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-500/10"><strong class="text-emerald-700 dark:text-emerald-300">Smoke Test (Humo)</strong><p class="mt-1">Pruebas rápidas y superficiales tras un despliegue para confirmar que la app levanta y los flujos críticos funcionan.</p></div>
+            <div class="p-3 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10"><strong class="text-amber-700 dark:text-amber-300">Sanity Test (Sanidad)</strong><p class="mt-1">Prueba puntual y enfocada sobre un cambio o corrección de bug específica.</p></div>
+            <div class="p-3 rounded-xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-500/10"><strong class="text-indigo-700 dark:text-indigo-300">Regresión</strong><p class="mt-1">Valida que los nuevos cambios no hayan roto funcionalidades que antes funcionaban bien.</p></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-xs">
+            <strong class="text-rose-700 dark:text-rose-300">Severidad vs. Prioridad de un Bug</strong>
+            <p class="mt-1"><strong>Severidad</strong> mide el <em>impacto técnico</em> en el sistema (lo define QA). <strong>Prioridad</strong> mide la <em>urgencia de negocio</em> para corregirlo (la define Product Owner/Negocio). Ej.: el logo de la empresa mal escrito en el home tiene <em>Severidad baja</em> pero <em>Prioridad alta</em>.</p>
           </div>
         `
       }
@@ -1029,7 +1151,15 @@ Reglas:
       { id: 25, cat: 'Playwright', q: '¿Qué locators recomienda Playwright por ser más resilientes?', a: 'Locators orientados al usuario: getByRole(), getByLabel(), getByPlaceholder(), getByText() y getByTestId(), evitando XPath/CSS frágiles.' },
       { id: 26, cat: 'Playwright', q: '¿Por qué se debe evitar page.waitForTimeout() en Playwright?', a: 'Porque introduce esperas fijas lentas e inestables (flaky tests). Playwright ya incluye auto-waiting y aserciones web-first como expect(locator).toBeVisible().' },
       { id: 27, cat: 'Playwright', q: '¿Qué es el patrón Page Object Model (POM) en automatización?', a: 'Encapsular los locators y acciones de cada pantalla en una clase independiente para reutilizar código y facilitar el mantenimiento si cambia la UI.' },
-      { id: 28, cat: 'Playwright', q: '¿Cómo se pueden hacer pruebas de API directamente dentro de Playwright?', a: 'Usando el fixture { request } en el test (por ejemplo: await request.get("/v1/pedidos/4501")), sin necesitar Postman ni Axios.' }
+      { id: 28, cat: 'Playwright', q: '¿Cómo se pueden hacer pruebas de API directamente dentro de Playwright?', a: 'Usando el fixture { request } en el test (por ejemplo: await request.get("/v1/pedidos/4501")), sin necesitar Postman ni Axios.' },
+      { id: 29, cat: 'Git / CI-CD', q: '¿Para qué sirve crear una rama (git checkout -b) antes de subir tus tests?', a: 'Para aislar tus cambios sin afectar la rama principal (main) y poder revisarlos en un Pull Request antes de integrarlos.' },
+      { id: 30, cat: 'Git / CI-CD', q: '¿Qué es un Pull Request (PR)?', a: 'Una solicitud para revisar y fusionar los cambios de tu rama hacia la rama principal, donde suelen ejecutarse checks automáticos de CI/CD.' },
+      { id: 31, cat: 'Git / CI-CD', q: '¿Cuándo ocurre un conflicto de merge en Git?', a: 'Cuando dos ramas modificaron las mismas líneas de un mismo archivo y Git no puede decidir automáticamente cuál conservar.' },
+      { id: 32, cat: 'Git / CI-CD', q: '¿Cómo se integran Newman y Playwright en GitHub Actions?', a: 'Definiendo un archivo YAML en .github/workflows/ que instala dependencias y ejecuta newman run o npx playwright test en cada push o Pull Request.' },
+      { id: 33, cat: 'Técnicas QA', q: '¿Qué es el análisis de Valores Límite (Boundary Value Analysis)?', a: 'Una técnica de diseño de pruebas que evalúa exactamente los bordes de un rango válido e inválido (ej. para 18–65, probar 17, 18, 65 y 66).' },
+      { id: 34, cat: 'Técnicas QA', q: '¿En qué se diferencia una Prueba de Humo (Smoke) de una de Regresión?', a: 'Smoke verifica rápido que el sistema recién desplegado levante y los flujos críticos no estén caídos; Regresión revisa en profundidad que los cambios no rompieran lo existente.' },
+      { id: 35, cat: 'Técnicas QA', q: '¿Cuál es la diferencia entre Severidad y Prioridad en un Bug?', a: 'Severidad es el impacto técnico en el sistema (definida por QA); Prioridad es la urgencia de negocio para arreglarlo (definida por PO/Negocio).' },
+      { id: 36, cat: 'Técnicas QA', q: '¿Para qué sirve la técnica de Partición de Equivalencia?', a: 'Para dividir los datos de entrada en clases válidas e inválidas y elegir pocos casos representativos sin repetir pruebas redundantes.' }
     ];
 
     let fcFiltered = [...flashcardsData];
@@ -1350,6 +1480,62 @@ Devuelve un objeto JSON con las claves: "cat", "q" y "a".`;
         options: ['Reemplaza GitHub Actions', 'Centraliza selectores y acciones de cada página para evitar código duplicado y facilitar el mantenimiento', 'Elimina la necesidad de usar TypeScript', 'Aumenta el tamaño de los archivos'],
         answer: 1,
         explanation: 'Si cambia un selector en la pantalla de Login, solo lo actualizas en LoginPage.ts en lugar de editar decenas de tests.'
+      },
+      {
+        topic: 'Git / CI-CD',
+        q: '¿Qué comando de Git crea una nueva rama y cambia inmediatamente a ella?',
+        options: ['git push origin main', 'git checkout -b test/login', 'git status', 'git commit -m "hola"'],
+        answer: 1,
+        explanation: 'git checkout -b <nombre> crea la rama y te posiciona en ella para aislar tus cambios de prueba.'
+      },
+      {
+        topic: 'Git / CI-CD',
+        q: '¿En qué carpeta del repositorio se guardan los flujos de trabajo (YAML) de GitHub Actions?',
+        options: ['.github/workflows/', 'src/tests/', 'node_modules/', 'docs/'],
+        answer: 0,
+        explanation: 'GitHub detecta y ejecuta automáticamente los archivos YAML ubicados dentro de .github/workflows/.'
+      },
+      {
+        topic: 'Git / CI-CD',
+        q: '¿Para qué se ejecuta un pipeline de CI con Playwright o Newman en cada Pull Request?',
+        options: ['Para borrar las ramas', 'Para detectar regresiones automáticamente antes de fusionar código a la rama principal', 'Para cambiar los colores de GitHub', 'Para reemplazar al Product Owner'],
+        answer: 1,
+        explanation: 'Ejecutar pruebas en cada PR actúa como red de seguridad automática antes de hacer merge a main.'
+      },
+      {
+        topic: 'Git / CI-CD',
+        q: '¿Qué es un conflicto de merge en Git?',
+        options: ['Un error 404 en la API', 'Cuando dos ramas modificaron las mismas líneas de un archivo y requieren resolución manual', 'Un test que pasa en Playwright', 'Un comando de SQL'],
+        answer: 1,
+        explanation: 'Git marca el conflicto para que revises y elijas qué cambios conservar antes de completar la fusión.'
+      },
+      {
+        topic: 'Técnicas QA',
+        q: 'Un campo acepta edades entre 18 y 65 años. Según Valores Límite, ¿qué conjunto de pruebas es el más efectivo?',
+        options: ['25, 30, 35, 40', '17, 18, 65, 66', '1, 100', 'Solo 20'],
+        answer: 1,
+        explanation: 'Los defectos suelen esconderse en los bordes exactos de la validación (justo debajo, en el límite y justo encima).'
+      },
+      {
+        topic: 'Técnicas QA',
+        q: 'El logo de la empresa aparece mal escrito en la página principal, pero el sistema funciona perfecto. ¿Qué clasificación corresponde?',
+        options: ['Severidad alta, Prioridad baja', 'Severidad baja, Prioridad alta', 'Severidad alta, Prioridad alta', 'No es un bug'],
+        answer: 1,
+        explanation: 'Técnicamente no rompe ninguna función (severidad baja), pero afecta la imagen de la marca (prioridad alta de negocio).'
+      },
+      {
+        topic: 'Técnicas QA',
+        q: 'Se acaba de desplegar una nueva versión en QA y quieres validar en 5 minutos que la app levanta y los flujos críticos funcionan. ¿Qué tipo de prueba ejecutas?',
+        options: ['Prueba de Humo (Smoke Test)', 'Prueba de estrés con 100.000 usuarios', 'Auditoría contable', 'Solo revisar el CSS'],
+        answer: 0,
+        explanation: 'El Smoke Test valida rápidamente la estabilidad mínima del build antes de invertir tiempo en pruebas profundas.'
+      },
+      {
+        topic: 'Técnicas QA',
+        q: '¿Qué diferencia a una Prueba de Sanidad (Sanity) de una de Regresión?',
+        options: ['Sanity es puntual sobre un cambio o fix específico; Regresión valida que lo existente no se haya roto', 'Son exactamente lo mismo', 'Sanity solo se usa en SAP', 'Regresión nunca se automatiza'],
+        answer: 0,
+        explanation: 'Sanity se enfoca en el área afectada por el cambio; Regresión tiene un alcance más amplio para asegurar estabilidad general.'
       }
     ];
 
@@ -1491,9 +1677,9 @@ Devuelve un objeto JSON con las claves: "cat", "q" y "a".`;
 
       const recentSeen = [...quizQuestions.map(q => q.q), ...seenQuizQuestions].slice(-20).join(' | ');
       const dynamicPrompt = `Ronda #${quizRound} (semilla ${Date.now()}).
-Genera exactamente 7 preguntas COMPLETAMENTE NUEVAS de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
+Genera exactamente 9 preguntas COMPLETAMENTE NUEVAS de opción múltiple en español para una entrevista técnica de QA Junior/Intermedio.
 NO repitas ni parafrasees ninguna de estas preguntas: ${recentSeen}.
-Cubre estos 7 temas (1 por cada uno):
+Cubre estos 9 temas (1 por cada uno):
 1. Ágil / DoR vs DoD / Pesaje HDU
 2. Jira + Xray / Reporte de Bugs
 3. API REST y Newman CLI
@@ -1501,8 +1687,8 @@ Cubre estos 7 temas (1 por cada uno):
 5. SAP FI (partidas abiertas/compensadas, conciliación, abonos, FB08, FBRA, FBL5N, FB03)
 6. TypeScript para QA (interfaces, unknown vs any, async/await, Union Types)
 7. Playwright (locators resilientes, auto-waiting, POM y fixture request para API)
-
-Devuelve un arreglo JSON donde cada objeto tenga:
+8. Git y CI/CD básico para QA (ramas, PR, conflictos y GitHub Actions)
+9. Técnicas y tácticas de prueba QA (equivalencia, valores límite, smoke/sanity/regresión, severidad vs prioridad)
 - "topic": tema corto
 - "q": enunciado de la pregunta
 - "options": arreglo con exactamente 4 opciones distintas
