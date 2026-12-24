@@ -603,50 +603,41 @@
     /* -------------------- STUDY GUIDE DATA -------------------- */
     const guideModules = [
       {
-        id: 'agil',
-        tag: 'agil',
-        icon: 'fa-arrows-spin',
-        color: 'indigo',
-        title: '1. Flujo Ágil, DoR, DoD y Pesaje de HDU',
-        subtitle: 'Scrum aplicado a QA, criterios de aceptación y estimación Fibonacci',
+        id: 'sap',
+        tag: 'sap',
+        icon: 'fa-building-columns',
+        color: 'purple',
+        title: '5. SAP FI: Conciliación, Partidas y Anulaciones',
+        subtitle: 'Qué es SAP FI, partidas abiertas vs compensadas, abonos, FB08 vs FBRA, T-Codes detallados y edge cases',
         html: `
-          <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-xs mb-4">
-            <strong class="text-indigo-700 dark:text-indigo-300">¿Qué es Ágil / Scrum y para qué se usa?</strong>
-            <p class="mt-1"><strong>Scrum</strong> es un marco de trabajo ágil que divide el desarrollo en ciclos cortos llamados <strong>Sprints</strong> (1 a 2 semanas) para entregar valor frecuente. Se usa para adaptarse rápido a los cambios, mejorar la colaboración entre negocio, desarrollo y QA, y detectar defectos temprano.</p>
+          <div class="p-3.5 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/25 text-xs mb-4">
+            <strong>¿Qué es SAP (y SAP FI) y para qué se usa?</strong> SAP es un sistema ERP empresarial que integra los procesos clave de una compañía. Su módulo <strong>FI (Finanzas)</strong> registra la contabilidad, cuentas por cobrar y pagar, bancos y conciliaciones con trazabilidad estricta de auditoría.
           </div>
-          <p class="text-sm leading-relaxed mb-4">En <strong>Scrum</strong> se trabaja en ciclos cortos llamados <strong>Sprints</strong> (1 a 2 semanas). QA no espera al final para probar: participa desde el inicio para prevenir defectos (<em>Shift-Left Testing</em>).</p>
-          <div class="overflow-x-auto mb-5 rounded-xl border border-slate-200 dark:border-slate-700">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-amber-600 dark:text-amber-400">Partida Abierta</strong><p class="mt-1">Movimiento pendiente de pago o cierre (ej. factura emitida sin pagar o abono sin asociar). Tiene saldo pendiente.</p></div>
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-emerald-600 dark:text-emerald-400">Partida Compensada</strong><p class="mt-1">Ya se cruzó contra su contrapartida (factura + abono). Genera un número de documento de compensación y saldo <code>0</code>.</p></div>
+          </div>
+          <p class="text-xs leading-relaxed mb-4"><strong>Conciliación Bancaria y Abonos:</strong> compara la cartola bancaria contra SAP para compensar partidas coincidentes. Al <em>ver un abono</em> valida número de documento, fecha contable, monto, cuenta/cliente y signo correcto (Debe/Haber). Por auditoría en SAP <strong>no se borra nada</strong>: se anula o revierte.</p>
+          <div class="overflow-x-auto mb-4 rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 uppercase">
                 <tr>
-                  <th class="px-4 py-3">Concepto</th>
-                  <th class="px-4 py-3">Cuándo aplica</th>
-                  <th class="px-4 py-3">Qué es</th>
-                  <th class="px-4 py-3">Checklist QA</th>
+                  <th class="px-4 py-2.5">T-Code</th>
+                  <th class="px-4 py-2.5">Función detallada para QA</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
-                <tr>
-                  <td class="px-4 py-3 font-bold text-indigo-600 dark:text-indigo-400">DoR (Definition of Ready)</td>
-                  <td class="px-4 py-3">Antes del Sprint (Refinamiento)</td>
-                  <td class="px-4 py-3">Puerta de <strong>entrada</strong> para aceptar una HDU en el Sprint.</td>
-                  <td class="px-4 py-3">Criterios de aceptación claros, endpoint/JSON definidos, dependencias resueltas, datos de prueba viables y HDU estimada.</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-bold text-emerald-600 dark:text-emerald-400">DoD (Definition of Done)</td>
-                  <td class="px-4 py-3">Al cerrar la HDU</td>
-                  <td class="px-4 py-3">Puerta de <strong>salida</strong> para darla por terminada y lista para producción.</td>
-                  <td class="px-4 py-3">Código desplegado en QA, casos en Xray en <code>PASSED</code>, cero bugs críticos, BD/API/SAP validados y regresión OK.</td>
-                </tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-purple-600 dark:text-purple-400">FBL5N</td><td class="px-4 py-2"><strong>Partidas individuales de Clientes:</strong> muestra la cuenta corriente de un cliente y permite filtrar por abiertas, compensadas o todas. En QA valida que una factura emitida aparezca abierta y que, tras aplicar un abono, pase a compensada con saldo <code>0</code>.</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-purple-600 dark:text-purple-400">FBL1N</td><td class="px-4 py-2"><strong>Partidas individuales de Proveedores:</strong> enfocada en cuentas por pagar (lo que la empresa le debe a sus proveedores). Útil en QA para validar facturas de compra, notas de crédito y pagos a proveedores.</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-purple-600 dark:text-purple-400">FBL3N</td><td class="px-4 py-2"><strong>Partidas individuales de Cuentas Mayores:</strong> consulta movimientos en cuentas contables generales (bancos, cajas, cuentas transitorias, IVA). En QA se usa para validar que los asientos cuadren (Debe/Haber) y que las cuentas puente queden en cero tras conciliar.</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-purple-600 dark:text-purple-400">FB03</td><td class="px-4 py-2"><strong>Visualizar Documento Contable:</strong> abre un documento específico por su número (ej. ver un abono, factura o asiento). En QA es clave para inspeccionar fecha contable, fecha de documento, monto, moneda, sociedad, cuenta/cliente y clave de contabilización (Debe/Haber).</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-rose-600 dark:text-rose-400">FB08</td><td class="px-4 py-2"><strong>Anular Documento Contable Individual:</strong> como en SAP no se borra nada por auditoría, revierte un documento que <em>NO está compensado</em> (ej. factura o abono mal ingresado), creando un documento de anulación que deja el efecto neto en cero con trazabilidad.</td></tr>
+                <tr><td class="px-4 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">FBRA</td><td class="px-4 py-2"><strong>Anular Compensación:</strong> se usa cuando dos o más partidas <em>ya fueron compensadas</em> (ej. un abono cruzado con la factura equivocada). Rompe el cruce y vuelve a dejar las partidas abiertas para compensarlas bien (y opcionalmente revierte el documento).</td></tr>
               </tbody>
             </table>
           </div>
-          <h4 class="font-bold text-sm mb-2">Pesaje de HDU por QA (Escala Fibonacci)</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-emerald-600 dark:text-emerald-400 text-sm">1 – 2 pts</strong><p class="mt-1">Cambio visual simple sin impacto en BD ni integraciones.</p></div>
-            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-cyan-600 dark:text-cyan-400 text-sm">3 pts</strong><p class="mt-1">Regla sencilla, pocos casos negativos, validación directa en API o BD.</p></div>
-            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-amber-600 dark:text-amber-400 text-sm">5 pts</strong><p class="mt-1">Complejidad media-alta: reglas múltiples, casos borde, BD o integración SAP.</p></div>
-            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-rose-600 dark:text-rose-400 text-sm">8 – 13 pts</strong><p class="mt-1">Flujo crítico o con alta incertidumbre. Ideal dividir la HDU en partes más pequeñas.</p></div>
+          <div class="p-3.5 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/25 text-xs">
+            <strong>Edge Cases clave para QA en SAP FI:</strong> <em>Idempotencia</em> (reenviar el mismo abono no debe duplicar), <em>abono parcial</em> (saldo residual), <em>abono en exceso</em> (saldo a favor) y <em>cierre contable</em> (rechazar movimientos en periodos cerrados).
           </div>
         `
       },
