@@ -602,31 +602,82 @@
 
     /* -------------------- STUDY GUIDE DATA -------------------- */
     const guideModules = [
-      {
-        id: 'agil', tag: 'agil', icon: 'fa-arrows-spin', color: 'indigo',
+    {
+        id: 'agil',
+        tag: 'agil',
+        icon: 'fa-arrows-spin',
+        color: 'indigo',
         title: '1. Flujo Ágil, DoR, DoD y Pesaje de HDU',
-        subtitle: 'Scrum aplicado a QA, criterios de aceptación y estimación Fibonacci',
+        subtitle: 'Scrum aplicado a QA, DoR vs DoD detallado, Shift-Left y estimación Fibonacci',
         html: `
           <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 text-xs mb-4">
-            <strong>¿Qué es Scrum / Ágil y para qué se usa?</strong> Es un marco de trabajo iterativo que divide el desarrollo en ciclos cortos (<em>Sprints</em> de 1 a 2 semanas) para entregar valor rápido, recibir feedback temprano y reducir riesgos.
+            <strong>¿Qué es Scrum / Ágil y para qué se usa?</strong> Es un marco de trabajo iterativo que divide el desarrollo en ciclos cortos (<em>Sprints</em> de 1 a 2 semanas) para entregar valor rápido, recibir feedback temprano y reducir riesgos. QA participa desde el inicio para prevenir defectos (<em>Shift-Left Testing</em>).
           </div>
-          <p class="text-sm leading-relaxed mb-4">En <strong>Scrum</strong>, QA no espera al final para probar: participa desde el inicio para prevenir defectos (<em>Shift-Left Testing</em>).</p>
-          <div class="overflow-x-auto mb-5 rounded-xl border border-slate-200 dark:border-slate-700">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase"><tr><th class="px-4 py-3">Concepto</th><th class="px-4 py-3">Cuándo aplica</th><th class="px-4 py-3">Qué es</th><th class="px-4 py-3">Checklist QA</th></tr></thead>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 space-y-2">
+              <strong class="text-indigo-700 dark:text-indigo-300 text-sm">DoR (Definition of Ready) — Puerta de Entrada</strong>
+              <p>Acuerdo que define cuándo una <strong>HDU está lista para entrar al Sprint</strong>. Se revisa en el <em>Refinamiento</em> y <em>Sprint Planning</em>.</p>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Criterios de aceptación</strong> claros y testeables (ideal en Gherkin: <em>Dado / Cuando / Entonces</em>).</li>
+                <li><strong>Contratos técnicos definidos</strong> (endpoint, método HTTP, JSON y errores esperados).</li>
+                <li><strong>Dependencias resueltas</strong> y <strong>datos de prueba viables</strong> en QA.</li>
+                <li><strong>HDU estimada</strong> (Story Points en escala Fibonacci).</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 space-y-2">
+              <strong class="text-emerald-700 dark:text-emerald-300 text-sm">DoD (Definition of Done) — Puerta de Salida</strong>
+              <p>Acuerdo que define cuándo una <strong>HDU está realmente terminada</strong> y lista para cerrarse o pasar a producción.</p>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Código revisado (<em>PR</em> aprobado) y desplegado en ambiente de <strong>QA</strong>.</li>
+                <li>Casos de prueba en <strong>Xray</strong> ejecutados en estado <code>PASSED</code>.</li>
+                <li><strong>Cero bugs críticos/bloqueantes</strong> abiertos vinculados.</li>
+                <li><strong>Persistencia en BD (SQL)</strong> e integraciones (API / SAP FI) validadas + <em>Smoke/Regresión</em> OK.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto mb-4 rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 uppercase">
+                <tr>
+                  <th class="px-4 py-2.5">Característica</th>
+                  <th class="px-4 py-2.5">DoR (Definition of Ready)</th>
+                  <th class="px-4 py-2.5">DoD (Definition of Done)</th>
+                </tr>
+              </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
-                <tr><td class="px-4 py-3 font-bold text-indigo-600 dark:text-indigo-400">DoR (Definition of Ready)</td><td class="px-4 py-3">Antes del Sprint</td><td class="px-4 py-3">Puerta de <strong>entrada</strong> para aceptar una HDU.</td><td class="px-4 py-3">Criterios claros, endpoint/JSON definidos, dependencias resueltas y HDU estimada.</td></tr>
-                <tr><td class="px-4 py-3 font-bold text-emerald-600 dark:text-emerald-400">DoD (Definition of Done)</td><td class="px-4 py-3">Al cerrar la HDU</td><td class="px-4 py-3">Puerta de <strong>salida</strong> para ir a producción.</td><td class="px-4 py-3">Desplegado en QA, casos Xray en <code>PASSED</code>, cero bugs críticos, BD/API/SAP validados.</td></tr>
+                <tr>
+                  <td class="px-4 py-2 font-bold">Pregunta clave</td>
+                  <td class="px-4 py-2"><em>¿Entendemos QUÉ hay que construir y probar?</em></td>
+                  <td class="px-4 py-2"><em>¿Cumple toda la calidad esperada para salir?</em></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2 font-bold">Momento</td>
+                  <td class="px-4 py-2">Antes de programar (Refinamiento / Planning)</td>
+                  <td class="px-4 py-2">Al cerrar la HDU (después de probar)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2 font-bold">Si no se cumple</td>
+                  <td class="px-4 py-2">La HDU <strong>no entra</strong> al Sprint</td>
+                  <td class="px-4 py-2">La HDU <strong>no se cierra</strong> ni pasa a Producción</td>
+                </tr>
               </tbody>
             </table>
           </div>
+
           <h4 class="font-bold text-sm mb-2">Pesaje de HDU por QA (Escala Fibonacci)</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs mb-4">
             <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-emerald-600 dark:text-emerald-400 text-sm">1 – 2 pts</strong><p class="mt-1">Cambio visual simple sin impacto en BD ni integraciones.</p></div>
             <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-cyan-600 dark:text-cyan-400 text-sm">3 pts</strong><p class="mt-1">Regla sencilla, pocos casos negativos, validación directa en API o BD.</p></div>
             <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-amber-600 dark:text-amber-400 text-sm">5 pts</strong><p class="mt-1">Complejidad media-alta: reglas múltiples, casos borde, BD o integración SAP.</p></div>
             <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80"><strong class="text-rose-600 dark:text-rose-400 text-sm">8 – 13 pts</strong><p class="mt-1">Flujo crítico o con alta incertidumbre. Ideal dividir la HDU.</p></div>
-          </div>`
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed">
+            <strong>💡 Respuesta de 20 segundos para entrevista:</strong> <em>"El <strong>DoR</strong> es el filtro de entrada antes del Sprint: asegura criterios de aceptación claros, contratos de API/datos definidos y estimación para probar sin ambigüedades. El <strong>DoD</strong> es el filtro de salida al cerrar la HDU: exige despliegue en QA, casos en Xray en <code>PASSED</code>, sin bugs críticos y validación real en BD/API o SAP lista para producción."</em>
+          </div>
+        `
       },
       {
         id: 'jira',
