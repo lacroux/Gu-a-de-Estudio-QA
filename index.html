@@ -603,17 +603,45 @@
     /* -------------------- STUDY GUIDE DATA -------------------- */
     const guideModules = [
     {
-        id: 'agil',
-        tag: 'agil',
-        icon: 'fa-arrows-spin',
-        color: 'indigo',
+        id: 'agil', tag: 'agil', icon: 'fa-arrows-spin', color: 'indigo',
         title: '1. Flujo Ágil, DoR, DoD y Pesaje de HDU',
         subtitle: 'Scrum aplicado a QA, DoR vs DoD detallado, Shift-Left y estimación Fibonacci',
         html: `
           <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 text-xs mb-4">
-            <strong>¿Qué es Scrum / Ágil y para qué se usa?</strong> Es un marco de trabajo iterativo que divide el desarrollo en ciclos cortos (<em>Sprints</em> de 1 a 2 semanas) para entregar valor rápido, recibir feedback temprano y reducir riesgos. QA participa desde el inicio para prevenir defectos (<em>Shift-Left Testing</em>).
+            <strong>¿Qué es Scrum / Ágil y para qué se usa?</strong> Es un marco de trabajo iterativo que divide el desarrollo en ciclos cortos (<em>Sprints</em> de 1 a 2 semanas) para entregar valor rápido, recibir feedback temprano y reducir riesgos.
           </div>
 
+          <p class="text-sm leading-relaxed mb-3">En <strong>Scrum</strong>, QA no espera al final para probar: participa desde el inicio para prevenir defectos (<em>Shift-Left Testing</em>).</p>
+
+          <!-- Tabla resumen rápida (4 columnas) -->
+          <div class="overflow-x-auto mb-5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">Concepto</th>
+                  <th class="px-4 py-3">Cuándo aplica</th>
+                  <th class="px-4 py-3">Qué es</th>
+                  <th class="px-4 py-3">Checklist QA</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="px-4 py-3 font-bold text-indigo-600 dark:text-indigo-400">DoR (Definition of Ready)</td>
+                  <td class="px-4 py-3">Antes del Sprint</td>
+                  <td class="px-4 py-3">Puerta de <strong>entrada</strong> para aceptar una HDU.</td>
+                  <td class="px-4 py-3">Criterios claros, endpoint/JSON definidos, dependencias resueltas y HDU estimada.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-bold text-emerald-600 dark:text-emerald-400">DoD (Definition of Done)</td>
+                  <td class="px-4 py-3">Al cerrar la HDU</td>
+                  <td class="px-4 py-3">Puerta de <strong>salida</strong> para ir a producción.</td>
+                  <td class="px-4 py-3">Desplegado en QA, casos Xray en <code>PASSED</code>, cero bugs críticos, BD/API/SAP validados.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tarjetas detalladas DoR y DoD -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs mb-4">
             <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 space-y-2">
               <strong class="text-indigo-700 dark:text-indigo-300 text-sm">DoR (Definition of Ready) — Puerta de Entrada</strong>
@@ -637,6 +665,7 @@
             </div>
           </div>
 
+          <!-- Tabla comparativa de memorización -->
           <div class="overflow-x-auto mb-4 rounded-xl border border-slate-200 dark:border-slate-700">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-100 dark:bg-slate-800 uppercase">
@@ -676,8 +705,7 @@
 
           <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed">
             <strong>💡 Respuesta de 20 segundos para entrevista:</strong> <em>"El <strong>DoR</strong> es el filtro de entrada antes del Sprint: asegura criterios de aceptación claros, contratos de API/datos definidos y estimación para probar sin ambigüedades. El <strong>DoD</strong> es el filtro de salida al cerrar la HDU: exige despliegue en QA, casos en Xray en <code>PASSED</code>, sin bugs críticos y validación real en BD/API o SAP lista para producción."</em>
-          </div>
-        `
+          </div>`
       },
       {
         id: 'jira',
