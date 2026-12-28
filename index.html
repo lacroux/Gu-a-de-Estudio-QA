@@ -987,17 +987,26 @@ test('Login exitoso redirige al dashboard', async ({ page }) => {
         title: '8. Git & CI/CD básico para QA',
         subtitle: 'Control de versiones, ramas, Pull Requests, conflictos y GitHub Actions',
         html: `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-4">
-            <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30">
-              <strong class="text-indigo-700 dark:text-indigo-300">¿Qué es Git y para qué se usa?</strong>
-              <p class="mt-1">Es un sistema de control de versiones distribuido que guarda el historial de cambios en el código y en tus scripts de pruebas. Permite trabajar en equipo usando ramas sin pisar el trabajo de los demás.</p>
+       <div class="p-3.5 rounded-xl bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/25 text-xs mb-4">
+            <strong>¿Qué es Git y CI/CD?</strong> Git gestiona versiones de código en ramas sin pisar el trabajo de otros. <strong>CI/CD</strong> (<em>Integración Continua / Entrega o Despliegue Continuo</em>) automatiza la integración, las pruebas (Newman/Playwright) y el despliegue en cada <em>Pull Request</em> o cambio.
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs mb-4">
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 space-y-1.5">
+              <strong class="text-orange-600 dark:text-orange-400">¿Qué significa CI/CD?</strong>
+              <p><strong>CI (Integración Continua):</strong> cada vez que se sube código (ej. en un <em>PR</em>), se ejecutan pruebas automáticas para detectar errores al instante.</p>
+              <p><strong>CD (Entrega / Despliegue Continuo):</strong> si las pruebas pasan, el código queda listo o se despliega automáticamente en QA/producción.</p>
             </div>
-            <div class="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30">
-              <strong class="text-cyan-700 dark:text-cyan-300">¿Qué es CI/CD y GitHub Actions?</strong>
-              <p class="mt-1"><strong>CI/CD</strong> automatiza la integración y despliegue de código. En QA se usa (ej. con <strong>GitHub Actions</strong>) para ejecutar automáticamente suites de <strong>Newman</strong> o <strong>Playwright</strong> en cada <em>Pull Request</em> o despliegue.</p>
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 space-y-1.5">
+              <strong class="text-cyan-600 dark:text-cyan-400">¿Qué significa Pipeline?</strong>
+              <p>Es la <strong>secuencia de pasos automáticos</strong> que ejecuta el sistema CI/CD (ej. en GitHub Actions):</p>
+              <ol class="list-decimal pl-4 space-y-0.5">
+                <li>Descarga el código nuevo (<code>checkout</code>).</li>
+                <li>Instala dependencias (<code>npm ci</code>).</li>
+                <li>Corre pruebas de <strong>Newman</strong> y/o <strong>Playwright</strong>.</li>
+                <li>Genera reporte y aprueba o bloquea el <em>PR</em>.</li>
+              </ol>
             </div>
           </div>
-          <div class="space-y-3">
             <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
               <div class="flex items-center justify-between px-4 py-2 bg-slate-800 text-xs">
                 <span class="font-mono text-indigo-400">Flujo diario de Git para QA</span>
